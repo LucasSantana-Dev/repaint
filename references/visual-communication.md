@@ -18,9 +18,27 @@ Name the audience and situation, the message to understand, and the action or in
 
 Getty describes compositional vocabulary. Palmer isolated grouping in visual stimuli. Buchanan frames design as an argument. Jonauskaite et al. studied associations between color terms and emotion concepts. These sources inform choices to verify in context. [Getty principles of design](https://www.getty.edu/education/teachers/building_lessons/principles_design.pdf), [Palmer, 1992](https://doi.org/10.1016/0010-0285(92)90014-S), [Buchanan, 1985](https://doi.org/10.2307/1511524), [Jonauskaite et al., 2020](https://doi.org/10.1177/0956797620948810).
 
+### Shape visual weight and distribution
+
+Visual weight is how strongly an element draws attention relative to its neighbors. Size and typographic weight matter alongside dark or saturated mass, density of detail, position, isolation, and contrast with the background. A small isolated status chip can outweigh a large quiet heading. Predict a first read from the rendered composition. Treat familiar scanning shapes such as F or Z as possible observations in context. Content, language direction, screen size, and task can change the path.
+
+| Decision | Practical check |
+| --- | --- |
+| Establish an axis | Align headings, labels, and comparable values to a consistent edge. Use a deliberate offset for a distinct role. Trace the alignment through successive sections and question accidental near-alignments. |
+| Distribute mass and negative space | Balance a detailed image or dark block with a quieter area that supports another part of the message. Asymmetric balance can work when each side has a clear role and the whole composition feels coherent. Inspect the full view and a reduced-scale overview. Verify that a quiet area leaves room to read and that it does not push a required next step beyond reach. |
+| Set grouping and vertical rhythm | Group related content by proximity first. Use a common region where membership or control scope needs a stronger boundary. Let the space between groups exceed the space within a group if both rely on proximity. Follow the rhythm across repeated content and wider section breaks. Check whether borders and spacing send the same grouping signal. |
+| Build a typographic hierarchy | Assign roles to title, section heading, body, action, and metadata before picking sizes. Adjust relative size, glyph weight, line height, and spacing to help fast recognition. Test actual wording at the rendered size, especially similar glyphs, short labels, and wrapped lines. Check reading at zoom and with the fallback font. |
+| Reflow the composition | Keep the source order meaningful and the focus sequence coherent as columns stack. Test the narrow layout with long and localized content and at 320 CSS pixels for non-excepted horizontal-language web content. Check that headings, cues, values, and actions stay associated, including in the keyboard and assistive technology paths. |
+
+**Illustrative before and after.** A dense queue gives its dark illustration and three equally bold headings the most weight. The due-time label sits apart from its value. In the revision, move artwork to supporting content, align ticket titles and due times to consistent column edges, and use space to separate records. Keep the due time and its label together on mobile. Verify the same records in both renders and note the strongest two elements at desktop and narrow widths. Walk the queue by keyboard and check that the first actionable ticket and its deadline stay identifiable. To observe glance reading, briefly present each version and ask a participant to identify the next ticket. Track the answer separately from whether they can complete the ticket action.
+
+Balance and hierarchy concern how signals are distributed. Cognitive load also depends on how much someone must remember, infer, compare, or decide. A visually quiet screen can still require careful comparison across tabs. Check the flow separately from the composition. Dobres et al. compared two typefaces and two sizes in a brief-glance task. Use it to motivate testing rendered typography in context. [Design psychology](design-psychology.md), [Dobres et al., 2015](https://pubs.lib.uiowa.edu/driving/article/id/28591/download/pdf/), [WCAG 2.2 meaningful sequence](https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html), [WCAG 2.2 reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
+
 ## 2. Use style to achieve an effect
 
 ### Minimalism
+
+In art history, Minimalism names a movement whose geometric forms, repetition, and industrial materials made the objects and their arrangement central. The formal vocabulary can inform visual direction. In UI design, decide which elements the task needs and make those elements easy to distinguish at the point of use. [MoMA Minimalism](https://www.moma.org/collection/terms/minimalism).
 
 Identify what competes with the message or task. Remove a competing treatment, repeated claim, or redundant container and recheck the remaining grouping and feedback. Keep requirements, labels, and recovery visible at the moment they matter. Use progressive disclosure for secondary details with a recognizable trigger. Dense information can still fit a restrained layout when alignment and type establish a clear structure.
 
