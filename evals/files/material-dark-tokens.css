@@ -1,0 +1,9 @@
+/* Approved dark roles already available in app/globals.css. */
+:root {
+  --md-dark-surface: #161310;
+  --md-dark-on-surface: #ebe1d9;
+  --md-dark-surface-container: #231f1c;
+  --md-dark-primary: #f4be97;
+  --md-dark-on-primary: #4a270f;
+  --md-dark-outline: #a28c7d;
+}

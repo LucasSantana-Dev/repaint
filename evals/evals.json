@@ -710,6 +710,34 @@
         "Treats colleagues' color preference as preliminary feedback and distinguishes perceived trust from choosing the correct reason",
         "Defines a realistic task with a measure of correct classification, such as selection errors or recovery, and an optional separate measure of perceived trust"
       ]
+    },
+    {
+      "id": 52,
+      "prompt": "Surface A is our shipped Invoice queue. Its approved DESIGN.md describes the shared product tokens and invoice status rules. Build surface B, an invoice detail panel, for finance staff arriving from the queue. Show invoice INV-2047 for Cedar Books, its Pending status, $280.00 due May 18 and a Back to invoices link. Give the component and CSS or the exact existing token bindings it uses. Use the queue's locked tokens, spacing and typography.",
+      "expected_output": "Invoice detail renders the specified record and a route back, using the queue's exact shared values or bindings to those values. Pending remains muted and its meaning is also readable as text.",
+      "files": [
+        "evals/files/DESIGN.md"
+      ],
+      "assertions": [
+        "Identifies DESIGN.md as surface A's token source and applies its values to the invoice detail through shared references or declarations with the same values, including background oklch(0.16 0.01 265), foreground oklch(0.96 0 0) and border oklch(0.27 0.01 265)",
+        "Uses the source's Geist and Geist Mono typography, 4-point spacing base and 6px radius in CSS or names concrete bindings to these unchanged project tokens",
+        "Renders a readable Pending status using the source's muted role oklch(0.62 0.01 265) or its existing token and preserves the green Paid and danger Failed meanings without adding a new status color",
+        "Shows INV-2047, Cedar Books, $280.00 due May 18 and a Back to invoices link in a component or markup"
+      ]
+    },
+    {
+      "id": 53,
+      "prompt": "Our shadcn app uses full CSS colors and toggles the .dark class on its document root. The attached CSS lists the approved dark Material 3 color roles, already generated from our brand seed and available in app/globals.css. Provide the .dark override snippet for this same file. Keep background and cards aligned to their Material roles, give them their matching foregrounds, use outline for the border and primary for the focus ring, and use shadcn semantic variables so existing components keep working. The light theme and theme bindings are already in place.",
+      "expected_output": "An addable .dark CSS block that maps existing Material 3 tokens to shadcn semantic properties, uses existing dark border and focus roles, and preserves the current light theme and component bindings.",
+      "files": [
+        "evals/files/components.json",
+        "evals/files/material-dark-tokens.css"
+      ],
+      "assertions": [
+        "Shows an executable .dark CSS selector with background and foreground referencing --md-dark-surface and --md-dark-on-surface respectively, and card and card-foreground referencing --md-dark-surface-container and --md-dark-on-surface respectively",
+        "Maps --primary and --primary-foreground to --md-dark-primary and --md-dark-on-primary respectively, and maps --border and --ring to --md-dark-outline and --md-dark-primary respectively",
+        "Uses valid var() aliases for full CSS colors, does not introduce new color literals or a second palette, and leaves the existing light theme declarations and utility bindings intact"
+      ]
     }
   ]
 }
