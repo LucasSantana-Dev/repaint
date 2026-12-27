@@ -20,7 +20,7 @@ overrides.
 ## Run
 
 The current runner uses the Claude CLI subscription and
-`agent-skills-eval@0.1.1`. Install and sign into the Claude CLI. Set
+`agent-skills-eval@0.1.1`. Install and sign into the Claude CLI. Export
 `EVAL_SDK` to the absolute path of `dist/index.js` from that package
 version. Each invocation runs the with-skill condition once with four cases
 in parallel. Use an empty workspace for each three-run sample.
@@ -41,7 +41,7 @@ for run in 1 2 3; do
 done
 python3 evals/summarize.py \
   --suite "$eval_root/base/repaint/evals/evals.json" --commit "$base_commit" \
-  "$eval_root/base-runs"/iteration-{1,2,3} > "$eval_root/baseline.json"
+  "$eval_root/base-runs"/iteration-{1,2,3} > "$eval_root/baseline.json" || exit
 
 for run in 1 2 3; do
   node evals/run-claude.mjs "$eval_root/candidate/repaint" "$eval_root/candidate-runs" || exit
