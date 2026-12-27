@@ -108,18 +108,11 @@ Fold three distilled builder-tool mechanisms (design-spec lock + variants, regis
 
 **Replanning triggers:** adding §L as enforcing rules (not resource) drops the score beyond the noise band → demote to reference-only, remove the gate.
 
-### Phase 6 (deferred): Absorbs #3 + #4
-**Objective:** Lower-ROI absorbs, only if Phases 4–5 land cleanly.
+### Phase 6. Material and shadcn builder references
 
-**Steps:**
-1. §B: name Cyber/Technical + Cinematic Pacing as directions (or map into existing slots).
-2. §I fragment: Material-3 tonal-palette generation + two-part elevation + shadcn `.dark` CSS-variable override (builder-facing).
-3. Re-run evals.
+**Implementation complete.** [§B](../../references/context-anchors.md#b-aesthetic-directions-for-art-direction-mode) specifies typography, tracking, leading, a color triplet and a signature move for Cyber / Technical and Cinematic Pacing. [§I](../../references/context-anchors.md#i-design-systems--the-patterns-big-companies-define) covers seed-based Material 3 roles, two-part elevation and the shadcn theme override.
 
-**Done When:** directions named; §I fragment linked; aggregate within gate.
-**Time:** 0.5–1 day
-
-**Replanning triggers:** no eval moves on these → ship as docs-only, skip dedicated evals.
+**Evaluation pending.** Compare the existing 52 cases with their fresh three-run baseline and report the new token reuse cases separately. See the [evaluation guide](../../evals/README.md) for the regression criteria.
 
 ## Dependencies & Assumptions
 - Phases are ordered by leverage but each is independently shippable; Phase 0 must precede all (provides the gate).
