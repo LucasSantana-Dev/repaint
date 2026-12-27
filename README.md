@@ -1,10 +1,6 @@
 # repaint
 
-> The anti-slop frontend skill: research, tokens, a reference library, and a live browser feedback loop.
-
-Build production-grade frontend UI that doesn't read as "AI-made". It is a **self-contained** skill for agentic coding tools (Claude Code, and any agent that supports [`npx skills`](https://github.com/vercel-labs/skills)).
-
-It depends on **no other skills and no agents**. Everything ships in this repo: the pipeline (`SKILL.md`), a curated reference library (`references/`), scripts for layout, tokens, and the owner-anchor workflow (`scripts/`), and 37 evals (`evals/`).
+Repaint is a self-contained UI/UX skill for research, visual direction, frontend implementation, and critique. It turns an audience's task or a project's message into a design decision and a way to check it.
 
 ## Install
 
@@ -20,33 +16,29 @@ Or clone manually:
 git clone https://github.com/LucasSantana-Dev/repaint ~/.claude/skills/repaint
 ```
 
-## What it does
+## Use Repaint
 
-The build workflow has six pillars.
+- **Research.** “Plan a usability study for people renewing a permit on a phone.” Specify the risky assumptions, choose a method, and define evidence to collect. Repaint also synthesizes existing observations and states their limits.
+- **Consultation.** “Avalie o peso visual e a carga cognitiva deste checkout. A distribuição dos elementos ajuda a conferir a compra?” Repaint identifies competing emphasis and context that users may have to remember. It connects the finding to research and checks whether the total and next action remain visible at mobile widths.
+- **Visual direction.** “Design an exhibit page that conveys how this archive grew. Compare two ways to order the same material.” Repaint uses composition and the project's identity to propose different readings. Benchmarks can inform particular decisions.
+- **Build.** “Make selected tickets easy to assign in bulk using our existing design system.” Repaint designs the states, implements the flow with the local tokens and components, and checks the rendered result and interaction.
+- **Review.** “Audit this glass navigation bar as photos scroll beneath it.” Repaint looks for concrete symptoms such as poor contrast or loss of focus visibility and reports findings without editing.
 
-| Pillar | What it means |
-|---|---|
-| **Scraping** | Research *real, current* references for the brief with your web search. |
-| **Tokens** | Commit a concrete token system (OKLCH color + distinctive type) before any markup. |
-| **References** | A curated library: named anchors per context, 8 art-direction directions, 2026 token defaults, a slop catalog, type-by-role, experience patterns, microcopy, an accessibility & SEO checklist, the industry-standard design systems (Material 3, Apple HIG, Carbon, Polaris, Fluent, Ant, shadcn…), and the psychology of interface design (with dark patterns banned). |
-| **Experience** | Design the interaction as well as the pixels: honest feedback + perceived performance, forgiving input, recoverable actions, a real keyboard path. Enforced by Gate 4, Gate 5, and the experience audit. |
-| **Reach** | Accessible to every user *and* findable by search: one semantic-HTML foundation (landmarks, one H1 + heading order, real labels, alt) serves screen readers and crawlers. Enforced by Gate 6 + the a11y/SEO audit (SEO register-gated to public surfaces). |
-| **Real iteration feedback** | Build → render → screenshot → slop-audit + experience-audit + a11y/SEO audit → iterate, against live browser output instead of a one-shot guess. |
+For a small adjustment, the workflow needs a short decision and a relevant check. For a new visual direction, it can compare compositions made from the same content and let the owner choose. For a high-uncertainty task, the workflow can plan discovery or testing with participants. Verification reports what was rendered, measured, or observed and where uncertainty remains.
 
-The leverage (eval-verified) is in the six places a capable model gets wrong unaided: cliché on creative briefs, register-appropriate restraint, distinctive typography, compile-clean durable output, hollow/AI-generated interaction (handlers that do nothing, silent submits, no keyboard path, generic error copy), and inaccessible-by-default / SEO-blind markup (div soup, no landmarks/labels/alt, no title/meta/structured data).
+Read the [UI/UX research report](docs/research/ui-ux-foundations.md) for primary sources, their limitations, and the rationale behind the workflow.
 
-Review mode gives a read-only verdict on an existing page, file, diff, or PR. Ask your agent to audit a page or review the UI.
+## Reference library
 
-## What's in the box
+- [Visual communication](references/visual-communication.md) covers composition, perception, interpretation, style, and ways to avoid design convergence.
+- [UX research](references/ux-research.md) covers discovery, information architecture, research methods, synthesis, and usability criteria.
+- [Design psychology](references/design-psychology.md) covers attention, mental models, memory, trust, emotion and autonomy through testable design questions.
+- [Anti-slop checks](references/anti-slop.md) cover repeated decoration, generic copy, unsupported claims, and context needed at the point of decision.
+- [Design systems](references/design-systems.md) links to official guidance on specific interactions and components.
+- [Identity](references/identity-language.md) and [context conventions](references/context-anchors.md) cover brand sources, practical design decisions, and examples.
+- [Review](references/review.md) covers evidence, severity and read-only verdicts. [NOTICE](NOTICE.md) credits sources.
 
-- **`SKILL.md`**: the 5-phase pipeline (research → gates/tokens → scaffold → build → slop-audit + experience-audit + a11y/SEO audit + browser-verify loop), with eight Phase-1 gates including Gate 1 (identity source, from the client's own world), Gate 4 (component anatomy + interaction affordances), Gate 5 (experience contract), and Gate 6 (accessibility & SEO).
-- **`references/context-anchors.md`**: named anchors + tokens + per-context slop tells (e-commerce, fintech, healthcare, editorial, mobile, b2b dashboards, auth, AI-chat, command palette); 8 named art-direction directions; 2026 token defaults; an extended slop catalog; type-by-role; **§F interaction & experience patterns** (+ the experience anti-pattern catalog and latency thresholds); **§G microcopy by interaction type**; **§H accessibility & SEO** (the shared semantic foundation, a11y checklist, register-gated SEO checklist, JSON-LD by context, verify tooling); **§I design systems & cross-cutting patterns** (Material 3, Apple HIG, Carbon, Polaris, Fluent, Ant, Lightning, Spectrum, Primer, Atlassian, Base Web, Radix, shadcn, Mantine; multi-tier tokens/DTCG, density, dark-first, motion tokens, two-part elevation, container queries); **§J psychology of interface design** (Gestalt, Hick, Fitts, Miller, Jakob, Tesler, peak-end, Zeigarnik, ethical persuasion) + dark-pattern bans.
-- **`evals/evals.json`** contains 37 cases covering all five registers, plus checks for interaction, accessibility, SEO, identity, review mode, and token workflows. Fixtures live in `evals/files/` and the cases run with `agent-skills-eval`.
-- **`references/identity-language.md`**: Gate 1, identity from the client's own world (owner's diagnosis, official artifacts, the medium's grammar, a theme plus one genre reference for form), the signature family, the rejection-to-rule loop and identity checks for browser verification. The industry anchor governs structure only.
-- **`references/web-interface-guidelines.md`**: pinned snapshot of Vercel's Web Interface Guidelines (MIT) for the Phase 4 guidelines lint.
-- **Review references** cover review scope, visual polish, and motion. Source credits are in [NOTICE.md](NOTICE.md).
-- **Build references** cover DTCG tokens, Style Dictionary, Stitch, starter layouts, and browser checks with extreme data.
-- **`scripts/`** includes the layout checker, DTCG token validator, owner-anchor stop-rule checker, chroma-key cutout (requires Pillow), and an image-model example.
+The [skill](SKILL.md) defines the workflow. [Scripts](scripts/) check rendered layouts, token files and approvals following repeated rejections. The [evals](evals/) describe expected behavior across research, concept, implementation and critique.
 
 ## Run the local checks
 

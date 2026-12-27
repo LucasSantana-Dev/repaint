@@ -1,33 +1,50 @@
-# repaint evals
+# Repaint evals
 
-37 evals in `evals.json` (canonical `assertions`-as-plain-strings format; fixtures in `files/`), runnable by [`agent-skills-eval`](https://www.npmjs.com/package/agent-skills-eval). They check that changes to the skill don't regress the six places a capable model gets frontend wrong unaided.
+The 52 cases in `evals.json` use the assertions-as-strings format supported by
+[agent-skills-eval](https://www.npmjs.com/package/agent-skills-eval).
+Optional test fixtures live in `files/`.
+
+Cases 0 through 40 retain their IDs and scenarios. Revised assertions reward
+choices that serve the audience, task and project identity. A named product
+example can help explain a choice when it answers a concrete question.
+Cases 41 through 48 examine original composition, contrast over dynamic
+backgrounds, oversimplification, research planning, evidence synthesis,
+claim verification and communication across audiences. Cases 42 and 43
+check opposite outcomes for the same approved glass treatment under
+different contrast evidence. Cases 49 through 51 cover returning to an
+interrupted task, informed choice and the difference between perceived trust
+and observed task performance.
 
 ## Run
 
-Run from the repository root. Supply `OPENROUTER_API_KEY` through your credential manager for a real run.
+Run from the repository root. Supply `OPENROUTER_API_KEY` through your
+credential manager for a model run.
 
 ```bash
-# Validate the skill + count evals WITHOUT spending (refused endpoint):
+# Load the suite and validate its structure against an unreachable endpoint
 NOKEY=x npx agent-skills-eval@0.1.1 . --strict --base-url http://127.0.0.1:1/v1 --api-key-env NOKEY
 
-# Real run (with-skill only; drop --baseline since the +19-26pp delta is already known):
+# Run the full benchmark, including the baseline arm
 npx agent-skills-eval@0.1.1 . \
   --target z-ai/glm-4.6 --judge openai/gpt-4.1-mini \
   --base-url https://openrouter.ai/api/v1 --api-key-env OPENROUTER_API_KEY \
   --concurrency 4 --workspace <dir>
 ```
 
-## The delta-gate (how to read a run)
+## Interpret results
 
-The reference run in `baseline.json` used an earlier 25-eval suite (mean **88.4%**, noise band **4.0pp**, on 2026-06-23 over 3 runs). Establish a fresh baseline before comparing aggregate scores for the 37-eval suite. Treat the evals as a **regression gate on the delta**, not a certificate of absolute quality. Six rules:
+`baseline.json` records historical results for an earlier 25-case suite.
+Changes to sampling and scoring break comparability with that aggregate,
+even where case IDs recur. The historical variance estimate applies to its
+own runs. Record a fresh baseline and estimate variation across repeated
+runs of the 52-case suite before using score changes to judge regressions.
 
-1. **Advisory, not hard-blocking.** The pipeline is doubly stochastic, the model *generates* and an LLM *judges*. A hard CI fail would flap. A run that drops within the noise band is noise, not a regression.
-2. **Gate on the delta, not the absolute.** Never claim "88% = good." Claim "−X pp vs baseline = something broke." The absolute number is judge-optimistic by construction (auto-scored, no hand-labeled holdout).
-3. **Pin the judge.** Pass-rate is only comparable across runs with the *same* judge model. `baseline.json` records `judge_model`; re-baseline if you change it.
-4. **Noise floor first.** The measured band is **4.0pp** (stdev 1.67pp across 3 runs). Ignore aggregate wobble within ±4pp.
-5. **Ignore the tool-stall artifact.** A lone `0/N` on an inspect/fixture eval (observed: `eval-4 = 0/6` in one of three runs) is a single-shot / tool-less harness limitation, the skill correctly emits a tool call the harness can't run. It is **not** a skill regression. Judge per-eval health by **majority across runs**, never a single run.
-6. **Re-baseline on intentional change.** When a change deliberately moves scores (or the eval set itself changes) and the new scores are accepted, commit a fresh `baseline.json` with a note saying why.
+Use the same prompts, assertions, target model, judge model and settings
+when comparing runs. Inspect each failed assertion and its evidence.
+A tool stall, unavailable fixture or missing browser can affect the
+measurement. Classify those failures separately and rerun affected cases.
 
-## Plateau caution
-
-Past ~91%, *adding rules hurts generalization* (the skill is already large). The lever is **prominence**, surfacing buried reference guidance up into the SKILL.md gates, **not** adding new rules. Apply this to every SKILL.md edit.
+The specialist cases evaluate the agent's output against the supplied
+evidence. Scores summarize evaluator judgments on those cases. User
+outcomes require appropriately scoped evidence from the interface and its
+audience.

@@ -1,88 +1,70 @@
-# Context Anchors, references beyond dev-tool/SaaS
+# Context, conventions and design references
 
-The base skill anchors heavily to Linear/Vercel/Stripe (dev-tooling). That's wrong by reflex for an
-e-commerce page, a patient portal, or an editorial feature. This file gives **named, context-fit
-anchors + concrete tokens + the slop tells specific to each context**, plus a palette of aesthetic
-directions for art-direction mode and the 2026 token defaults.
+Use this library for a specific design decision. Begin with evidence from the project and the intended task. The products and numeric values below are illustrative examples. Confirm dated details in the primary source when they affect the work.
 
-Synthesized 2026-06-22 from web research across Dribbble/Mobbin/SaaS galleries, the Figma Community +
-design-system docs, and type-foundry/editorial trend writeups. Anchors are real, named products;
-treat their token specifics as *approximate* unless you confirm them. Where a claim was inferred
-rather than sourced it is marked `(inferred)`.
+## A. Context and task conventions
 
-**Refreshed 2026-06-23:** added the AI-chat and command-palette contexts; added 2026 slop tells
-(bento-outside-landing, gradient-on-data, over-animation, pixel-font-as-body, default variable fonts);
-re-verified anchors, Linear, Warby Parker, Aesop, the fintech set, the healthcare set, and Material 3 /
-Carbon all still current (Material 3 added an "Expressive" layer but kept semantic color intact); flagged
-Medium's shift to a system serif and Glossier's unconfirmed 2026 direction. The purple→blue gradient is
-*confirmed* across 2026 sources as the single most common AI-UI tell.
-
----
-
-## A. Context → register, anchors, tokens, must-haves, tells
-
-Pick the row matching the brief. The **anchor** is the named bar to hit; the **tells** are what makes
-that *specific* context read as AI-made.
+Choose the context that matches the surface. Consider each suggested feature against the actual scope, workflow and evidence. Consult a product example to understand a convention or implementation detail, then express the decision with the project's own system and content.
 
 ### E-commerce product detail (DTC / retail), register `marketing`/`ecommerce`
-- **Anchors:** Warby Parker (editorial product discipline, the brand's edge is its product/features; the *web* lesson is presentation restraint), Nike (scroll-revealed product story), Aesop (quiet, typography-led, calm motion). *(Glossier was the classic pairing but its current direction is unconfirmed for 2026, verify before anchoring to it.)*
-- **Tokens:** ground from the Gate 1 source, else a tinted neutral (not dark dev-tool); serif or characterful sans for product name + clean sans for price/CTA; 24-32px section gaps, 80-120px between major blocks; *intentionally varied* card spacing, not uniform 16px radius everywhere.
-- **Must-haves:** gallery with zoom; variant selectors (shade/size) with live preview; price + add-to-cart above the fold; reviews/social proof *before* the CTA; real product photography, never AI-smooth stock.
-- **Tells:** uniform 16px radius on everything; stock "diverse team" photos; vague copy ("elevate your routine"); purple→blue gradient; missing a real product image.
+- **Product examples:** Warby Parker (editorial product discipline, the brand's edge is its product/features; the *web* lesson is presentation restraint), Nike (scroll-revealed product story), Aesop (quiet, typography-led, calm motion). *(Glossier was the classic pairing but its current direction is unconfirmed for 2026, verify before anchoring to it.)*
+- **Illustrative tokens:** ground from the Gate 1 source, else a tinted neutral (not dark dev-tool); serif or characterful sans for product name + clean sans for price/CTA; 24-32px section gaps, 80-120px between major blocks; *intentionally varied* card spacing, not uniform 16px radius everywhere.
+- **Patterns to consider:** gallery with zoom; variant selectors (shade/size) with live preview; price + add-to-cart above the fold; reviews/social proof *before* the CTA; real product photography, never AI-smooth stock.
+- **Potential pitfalls:** uniform 16px radius on everything; stock "diverse team" photos; vague copy ("elevate your routine"); purple→blue gradient; missing a real product image.
 
 ### Fintech / banking dashboard, register `product-app` (fintech)
-- **Anchors:** Revolut, Monzo, Cash App, Robinhood (data-viz), YNAB (category color-coding).
-- **Tokens:** dark-first; semantic status colors (green=up, red=down, amber=warn) applied *consistently*; tight internal spacing (8-16px) with 24px+ between sections; mono for figures/balances; **no gradients inside data viz** (kills clarity).
-- **Must-haves:** balance summary; account cards; transactions list; one clear chart; a primary money action (transfer/pay). Trust signals near sensitive data.
-- **Tells:** inconsistent accent meaning; circular-progress overload; decorative gradient charts; system-default font pairing; gamification bolted on without purpose.
+- **Product examples:** Revolut, Monzo, Cash App, Robinhood (data-viz), YNAB (category color-coding).
+- **Illustrative tokens:** dark-first; semantic status colors (green=up, red=down, amber=warn) applied *consistently*; tight internal spacing (8-16px) with 24px+ between sections; mono for figures/balances; **no gradients inside data viz** (kills clarity).
+- **Patterns to consider:** balance summary; account cards; transactions list; one clear chart; a primary money action (transfer/pay). Trust signals near sensitive data.
+- **Potential pitfalls:** inconsistent accent meaning; circular-progress overload; decorative gradient charts; system-default font pairing; gamification bolted on without purpose.
 
 ### Healthcare / patient portal, register `product-app` (healthcare)
-- **Anchors:** Teladoc (one-tap telehealth), b.well, Sidekick/Reframe (calm chronic-care). 
-- **Tokens:** **calm soft palette** (soft green/blue, warm neutrals), never harsh saturation; large type + generous whitespace; WCAG AA+ contrast and **44px touch targets** mandatory; visible trust signals (lock, privacy, certification) near data entry.
-- **Must-haves:** appointments; medications; lab/results; message-your-doctor; progressive disclosure (show only what's relevant); smart defaults / pre-filled values.
-- **Tells:** generic "doctor in white coat" imagery; hedging copy; missing trust badges; unexplained medical jargon; anxiety-inducing reds; cramped density.
+- **Product examples:** Teladoc (one-tap telehealth), b.well, Sidekick/Reframe (calm chronic-care).
+- **Illustrative tokens:** a palette that supports reading and gives alerts distinct treatments; large type + generous whitespace; WCAG AA+ contrast and **44px touch targets** mandatory; visible trust signals (lock, privacy, certification) near data entry.
+- **Patterns to consider:** appointments; medications; lab/results; message-your-doctor; progressive disclosure (show only what's relevant); smart defaults / pre-filled values.
+- **Potential pitfalls:** generic "doctor in white coat" imagery; hedging copy; missing trust badges; unexplained medical jargon; anxiety-inducing reds; cramped density.
 
 ### Editorial / long-form article, register `marketing` (editorial)
-- **Anchors:** Substack (serif body + author-controlled branding), The Verge (custom type + real imagery), ProPublica (Tiempos, institutional rigor), classic magazine features. *(Medium shifted to a system serif ~2024-25, so it is no longer the custom-serif exemplar, keep Lyon/Tiempos/GT Sectra as the type benchmark, not Medium's own stack.)*
-- **Tokens:** **serif body** (Tiempos, Lyon, GT Sectra, Editorial New, Spectral, Cormorant) at **1.5-1.65 line-height**, measure **~60-75 chars (650-800px)**; sans only for UI/metadata; 80-120px side margins; paragraph spacing ~1.5-2× line-height; **no cards/boxes around prose**.
-- **Must-haves:** headline + byline + read-time; hero image; pull-quotes; section breaks; related-stories footer (not a competing sidebar).
-- **Tells:** system serif (Georgia) with no personality; cards around text; AI-smooth article illustrations; "The Ultimate Guide to…" headings; filler ("In today's world").
+- **Product examples:** Substack (serif body + author-controlled branding), The Verge (custom type + real imagery), ProPublica (Tiempos, institutional rigor), classic magazine features. *(Medium shifted to a system serif ~2024-25, so it is no longer the custom-serif exemplar, keep Lyon/Tiempos/GT Sectra as the type benchmark, not Medium's own stack.)*
+- **Illustrative tokens:** **serif body** (Tiempos, Lyon, GT Sectra, Editorial New, Spectral, Cormorant) at **1.5-1.65 line-height**, measure **~60-75 chars (650-800px)**; sans only for UI/metadata; 80-120px side margins; paragraph spacing ~1.5-2× line-height; **no cards/boxes around prose**.
+- **Patterns to consider:** headline + byline + read-time; hero image; pull-quotes; section breaks; related-stories footer (not a competing sidebar).
+- **Potential pitfalls:** system serif (Georgia) with no personality; cards around text; AI-smooth article illustrations; "The Ultimate Guide to…" headings; filler ("In today's world").
 
 ### Mobile app home screen, register `product-app` (mobile)
-- **Anchors:** Spotify (adaptive shelves), Apple Music, Telegram (gesture system), Apple Maps (context modes).
-- **Tokens:** **bottom-centric navigation** (thumb reach); 8px internal padding, 16-24px section gaps; single driving accent; dark-first; design at the stated width (e.g. 390px), don't ship a desktop layout shrunk.
-- **Must-haves:** bottom tab bar OR bottom sheet; primary stat/CTA in thumb zone; recent/list section; touch targets ≥44px; pull-to-refresh / gesture affordances where natural.
-- **Tells:** top-heavy nav forcing thumb stretch; uniform 8px everywhere; generic shelf labels ("Recommended"); oversized stock illustration; desktop-shrunk layout.
+- **Product examples:** Spotify (adaptive shelves), Apple Music, Telegram (gesture system), Apple Maps (context modes).
+- **Illustrative tokens:** **bottom-centric navigation** (thumb reach); 8px internal padding, 16-24px section gaps; single driving accent; dark-first; design at the stated width (e.g. 390px), don't ship a desktop layout shrunk.
+- **Patterns to consider:** bottom tab bar OR bottom sheet; primary stat/CTA in thumb zone; recent/list section; touch targets ≥44px; pull-to-refresh / gesture affordances where natural.
+- **Potential pitfalls:** top-heavy nav forcing thumb stretch; uniform 8px everywhere; generic shelf labels ("Recommended"); oversized stock illustration; desktop-shrunk layout.
 
 ### B2B analytics dashboard / enterprise admin, register `product-app` (b2b-data-dense)
-- **Anchors:** Tableau (presentation-grade viz), Looker (semantic metrics), Carbon (enterprise grid).
-- **Tokens:** dark-first; resizable card grid (4-12 col); **semantic data colors, no decorative gradients**; mono for metrics; sticky filter/date header; chart margins on the 4px grid; "updated Xs ago" real-time cue.
-- **Must-haves:** date-range picker; collapsible filters; drill-down; export (CSV/PDF); density that respects importance (lead metric larger).
-- **Tells:** placeholder chart icons / fake data; generic metric names ("KPI", "Performance"); decorative gradients; no drill-down; no freshness indicator.
+- **Product examples:** Tableau (presentation-grade viz), Looker (semantic metrics), Carbon (enterprise grid).
+- **Illustrative tokens:** dark-first; resizable card grid (4-12 col); **semantic data colors, no decorative gradients**; mono for metrics; sticky filter/date header; chart margins on the 4px grid; "updated Xs ago" real-time cue.
+- **Patterns to consider:** date-range picker; collapsible filters; drill-down; export (CSV/PDF); density that respects importance (lead metric larger).
+- **Potential pitfalls:** placeholder chart icons / fake data; generic metric names ("KPI", "Performance"); decorative gradients; no drill-down; no freshness indicator.
 
 ### Auth (sign-up/login) + error/404, register `product-app` (utility) / `utility`
-- **Anchors:** Vercel (high-contrast minimal), Stripe (explicit errors), Clerk (passkey/social-first).
-- **Tokens:** purposeful heading ("Sign in to continue to Acme", not "Login"); 24px between fields, 32px between sections; full-width CTA on mobile, 48px targets; single semantic accent.
-- **Must-haves:** email-first; password visibility toggle; inline (not modal) errors with *specific* text ("Incorrect email or password"); social/passkey ordered by audience **in DOM order** (consumer → social buttons first; **B2B → the email/SSO block first**, social below the divider); on 404: branded illustration + clear "Go home" + search/related links.
-- **Tells:** "Something went wrong" / generic errors; placeholder-as-label; stock illustration on the 404; tiny targets; oversized desktop fields.
+- **Product examples:** Vercel (high-contrast minimal), Stripe (explicit errors), Clerk (passkey/social-first).
+- **Illustrative tokens:** purposeful heading ("Sign in to continue to Acme", not "Login"); 24px between fields, 32px between sections; full-width CTA on mobile, 48px targets; single semantic accent.
+- **Patterns to consider:** email-first; password visibility toggle; inline (not modal) errors with *specific* text ("Incorrect email or password"); social/passkey ordered by audience **in DOM order** (consumer → social buttons first; **B2B → the email/SSO block first**, social below the divider); on 404: branded illustration + clear "Go home" + search/related links.
+- **Potential pitfalls:** "Something went wrong" / generic errors; placeholder-as-label; stock illustration on the 404; tiny targets; oversized desktop fields.
 
 ### Marketing event / product-launch, register `saas-landing` / `marketing`
-- **Anchors:** Stripe ("Financial infrastructure for the internet", 5-word clarity), Vercel launch pages, Linear.
-- **Tokens:** display headline 40-80px; one accent on a committed light or dark hero; 80-120px section padding; real product screenshots/video over mockups.
-- **Must-haves:** hero (headline + sub + CTA + product visual); features 3-4 col; trust signals (named logos, G2/specific metrics); pricing/comparison if relevant; founder voice.
-- **Tells:** "Build the future of work"/"Scale without limits"; stock office photo; rounded-corner-everything; purple→blue gradient; no named/measurable proof.
+- **Product examples:** Stripe ("Financial infrastructure for the internet", 5-word clarity), Vercel launch pages, Linear.
+- **Illustrative tokens:** display headline 40-80px; one accent on a committed light or dark hero; 80-120px section padding; real product screenshots/video over mockups.
+- **Patterns to consider:** hero (headline + sub + CTA + product visual); features 3-4 col; trust signals (named logos, G2/specific metrics); pricing/comparison if relevant; founder voice.
+- **Potential pitfalls:** "Build the future of work"/"Scale without limits"; stock office photo; rounded-corner-everything; purple→blue gradient; no named/measurable proof.
 
 ### AI / LLM chat & agent interface, register `product-app` (ai-chat)
-- **Anchors:** ChatGPT (streaming thread + left-rail history), Claude.ai (centered ~768px measure, side artifact panel), Perplexity (citation-forward, numbered inline sources), Raycast AI (compact, OS-native density), v0 (prompt → live code + preview).
-- **Tokens:** dark-first baseline; one restrained action accent (teal/blue), **never a purple→blue gradient** (the #1 AI-UI tell); semantic status (error/success/warn/info); full-width message containers on a subtle ground, *not* chat bubbles everywhere; mono (JetBrains Mono) for code; body 16px / 1.6; a committed sans, not Inter-by-default; radius varied by role (don't paint 16px on everything).
-- **Must-haves:** streaming output (token-by-token) with a **stop** control; a growing multiline composer (Cmd/Ctrl+Enter to send); a per-message action row (copy, edit, regenerate); markdown with syntax-highlighted, copy-able code blocks; citations as numbered footnotes / inline links (Perplexity); left-rail conversation history grouped by date (Today / Yesterday / 7d+); a model picker if multi-model; explicit error recovery (stop, retry, visible failure).
-- **Tells:** purple→blue gradient; the generic **"centered input + sparkle icon + 'How can I help you today?'"** template dropped into an unrelated domain; chat-bubble UI forced everywhere; no streaming affordance (waits for the full response, feels broken); visible markdown artifacts mid-stream (half-open code fences); uniform 16px radius; Inter/system-by-default; vague "Ask anything" over specific capability language.
+- **Product examples:** ChatGPT (streaming thread + left-rail history), Claude.ai (centered ~768px measure, side artifact panel), Perplexity (citation-forward, numbered inline sources), Raycast AI (compact, OS-native density), v0 (prompt → live code + preview).
+- **Illustrative tokens:** a calm reading surface with a distinct action indicator; semantic status (error/success/warn/info); full-width message containers on a subtle ground, *not* chat bubbles everywhere; mono (JetBrains Mono) for code; body 16px / 1.6; a committed sans, not Inter-by-default; radius varied by role (don't paint 16px on everything).
+- **Patterns to consider:** streaming output (token-by-token) with a **stop** control; a growing multiline composer (Cmd/Ctrl+Enter to send); a per-message action row (copy, edit, regenerate); markdown with syntax-highlighted, copy-able code blocks; citations as numbered footnotes / inline links (Perplexity); left-rail conversation history grouped by date (Today / Yesterday / 7d+); a model picker if multi-model; explicit error recovery (stop, retry, visible failure).
+- **Potential pitfalls:** purple→blue gradient; the generic **"centered input + sparkle icon + 'How can I help you today?'"** template dropped into an unrelated domain; chat-bubble UI forced everywhere; no streaming affordance (waits for the full response, feels broken); visible markdown artifacts mid-stream (half-open code fences); uniform 16px radius; Inter/system-by-default; vague "Ask anything" over specific capability language.
 
 ### Command palette / action launcher, register `product-app` (utility)
-- **Anchors:** Superhuman (centered modal, monospaced commands, icon per row, toggle), Linear (Cmd+K convention, fuzzy + context-aware filtering), VS Code / Figma (the power-user baseline users now expect).
-- **Tokens:** inherit the app theme; subtle backdrop (app bg + opacity, not a heavy black scrim); selected row uses the app accent; **no gradients**; a monospaced or tight UI face for commands (JetBrains / IBM Plex Mono); rows 40-48px (touch ≥44px); centered modal 500-700px desktop, near-full-width mobile.
-- **Must-haves:** Cmd+K trigger (same shortcut toggles open/closed); fuzzy search with typo tolerance, not exact-match; an icon per command; context-aware filtering (hide commands unavailable in the current state/role); action-focused titles (Create…, Find…, Export…) with aliases for discoverability; displayed keyboard shortcuts; an overflow hint (more below the fold); focus restoration on close.
-- **Tells:** a bare text-only list with no icons or hierarchy; the default system font (loses the "powerful tool" signal); no shortcuts shown; a corner dropdown instead of a centered modal; exact-match-only search; generic category names ("Features", "Tools") instead of verbs.
+- **Product examples:** Superhuman (centered modal, monospaced commands, icon per row, toggle), Linear (Cmd+K convention, fuzzy + context-aware filtering), VS Code / Figma (the power-user baseline users now expect).
+- **Illustrative tokens:** inherit the app theme; subtle backdrop (app bg + opacity, not a heavy black scrim); selected row uses the app accent; **no gradients**; a monospaced or tight UI face for commands (JetBrains / IBM Plex Mono); rows 40-48px (touch ≥44px); centered modal 500-700px desktop, near-full-width mobile.
+- **Patterns to consider:** Cmd+K trigger (same shortcut toggles open/closed); fuzzy search with typo tolerance, not exact-match; an icon per command; context-aware filtering (hide commands unavailable in the current state/role); action-focused titles (Create…, Find…, Export…) with aliases for discoverability; displayed keyboard shortcuts; an overflow hint (more below the fold); focus restoration on close.
+- **Potential pitfalls:** a bare text-only list with no icons or hierarchy; the default system font (loses the "powerful tool" signal); no shortcuts shown; a corner dropdown instead of a centered modal; exact-match-only search; generic category names ("Features", "Tools") instead of verbs.
 
 ---
 
@@ -156,7 +138,7 @@ Foundries to draw from (named, current): **Pangram Pangram, Grilli Type, Klim, C
 
 ## C. 2026 token defaults (when the project has none)
 
-When the project has no tokens (the case SKILL.md Gate 3 names), this section is the scale to choose from, and Gate 3's caps (at most 6 spacing steps, at most 3 radius values) decide how many of these values a surface actually uses.
+These example values can help calibrate a new scale. Test it with real content, screen sizes and input methods. An installed system supplies its own scale.
 
 - **Spacing:** 8px grid for layout, 4px sub-grid for internal padding. Steps 4/8/12/16/24/32/48/80/120.
 - **Type scale:** 16px base, modular ratio ~1.25; line-height snapped to the 4px grid (e.g. 14/20, 16/24). Editorial body 1.5-1.65.
@@ -169,57 +151,35 @@ When the project has no tokens (the case SKILL.md Gate 3 names), this section is
 - **Radius:** semantic XS/S/M/L/XL/Full = 2/4/8/12/16-24/9999. Assign per component; don't paint one radius on everything.
 - **Elevation:** ≤5 levels; modern depth = two-part shadow (sharp key + soft ambient), or color-contrast elevation (Carbon). Avoid the default `0 4px 6px rgba(0,0,0,.1)`.
 - **Color naming:** semantic tokens (`bg-surface`, `text-muted`, `border`, `accent`), one name → per-theme value. Dark mode is a first-class context, not a `dark:` afterthought; step surfaces +5-8% luminance.
-- **Accessibility:** 4.5:1 text / 3:1 UI+large; focus ring ≥2px at ≥3:1; touch targets ≥44px (24px is the AA floor).
-- **Color stance:** neutrals tinted toward the accent hue, and one restrained accent; reserve saturation for it.
-- **Premium-consumer palette ban:** the LLM default for cookware/wellness/artisan/luxury/DTC-home-goods briefs is warm beige/cream (`#f5f1ea`/`#f7f5f1`/`#efeae0`) + brass/clay/oxblood/ochre (`#b08947`/`#b6553a`/`#9a2436`) + espresso near-black (`#1a1714`), this exact family is now the generic tell for the register, banned as a default reach. Rotate instead: cold luxury (silver-grey/chrome/smoke), forest (deep green/bone/amber), black-and-tan (off-black + warm tan, no beige), cobalt+cream, olive+brick+paper, or monochrome + one saturated pop. Don't reuse the same family across consecutive premium-consumer projects. Allowed when the client's identity (brief, tokens or brand assets) carries it.
+- **Accessibility:** WCAG 2.2 AA generally requires 4.5:1 for normal text, 3:1 for large text and required non-text cues, and a 24 CSS px target size subject to exceptions. Aim for 44 CSS px on touch and a visible focus indicator.
+- **Color:** choose roles and emphasis from the message, contrast needs, and available identity sources. Compare accent treatments with the same content before locking a new palette.
 
 ---
 
-## D. Updated slop catalog (additions to the base hard bans)
+## D. Slop inspection prompts
 
-The base SKILL.md already bans purple gradients, generic bento, glassmorphism-by-default, default
-shadow, em dashes, and emoji-as-icons. Add these, confirmed across 2026 trend sources:
+Use each cue to investigate a consequence. For the audit method and evidence requirements, follow [Phase 4](../SKILL.md) and [anti-slop.md](anti-slop.md).
 
-- **Swapped-in default:** near-white paper, a serif headline and an uppercase mono label, together and with no source in the product.
-- **Decorative glassmorphism**, frosted cards/blur as spectacle reads as 2021-22. *Nuance:* restrained, **functional** depth ("glass 2.0", blur used for legible layering over content, e.g. a now-playing bar) is fine. Decoration out; function in.
-- **Oversaturated hyper-smooth 3D**, pristine CGI gradient spheres / liquid-metal blobs. If 3D, give it real texture/imperfection.
-- **Perfect symmetry + dead-center everything**, reads as algorithm. Use grid-based but human-adjusted asymmetry, outside registers where one column is the convention (article, sign-in).
-- **Neumorphism**, soft debossed/embossed buttons; dated to ~2020.
-- **AI-smooth stock imagery**, impossibly polished + "diverse office". Prefer real photography (with grain/character), custom illustration, or data-as-imagery.
-- **Algorithmic HSL color ramps**, evenly-stepped lightness ladders with no human curation; tells as generated. Curate with reasoning (warm vs cool, where saturation goes).
-- **Uniform-everything**, identical radius + identical padding on every element. Vary by role.
-- **Vague/averaging copy**, "Scale", "Transform", "Seamlessly integrate", "Build the future of X". Replace with specific, measurable, founder-voiced lines.
-- **Bento outside its lane**, the bento grid is a *landing-page* device. On a product-app dashboard, a dense data table, or a product-detail page it reads as trend-chasing; those registers want scannable hierarchy and functional density, not modular tiles. (Extends the base generic-bento ban to non-landing registers.)
-- **Gradient on data**, gradient-filled chart series, or the "big hero metric + gradient accent line" pattern (now in ~90% of generated SaaS dashboards). Numbers and data viz take *solid semantic* color; a gradient on a value is decoration that costs clarity.
-- **Over-animation on dense UI**, Framer Motion / Motion.dev / Spline make it trivial to animate everything; on dashboards, tables, and feeds that obscures scannability. Motion is for feedback and state change, not decoration on information-dense surfaces.
-- **Pixel / bitmap display fonts as body** *(critical)*, Geist Pixel and similar bitmap faces are a real 2026 trend but **logotype/campaign-only**; using them for body text, sustained reading, or any accessibility-critical copy is an instant tell.
-- **Variable fonts left at defaults**, loading a variable face (GT Flexa, etc.) but never setting weight/width/optical-size reads as "installed the tech without designing with it." Variable fonts demand intentional axis choices.
-- **Version/count eyebrows**, version labels (`V0.6`, `BETA`, `EARLY ACCESS`) as a default hero eyebrow, section-number eyebrows (`00 / INDEX`, `001 · Capabilities`), and `01 / 4`-style pagination on images/bento tiles, banned unless the brief is genuinely about launch/preview status or the count is functional (a real carousel index).
-- **Eyebrow ratio (mechanical)**, max 1 eyebrow (small uppercase/tracked label above a section headline) per 3 sections; hero counts as one. If section *n* has one, the next two can't. Pre-ship check: count `uppercase tracking`-style labels against section count; over the ratio, drop them, the headline alone is enough. `scripts/check-render.mjs` warns on it.
-- **Decoration text strips & scroll cues**, bottom-of-hero mono-caps strips (`BRAND. MOTION. SPATIAL.`), locale/weather strips (`LIS 14:23 · 18°C`), and scroll-cue affordances (`↓ scroll`, an animated mouse icon) are agency-portfolio tells. Drop them unless the strip is a real functional nav/status element, or the brief is explicitly travel/timezone-distributed.
-- **Split-header pattern**, a big left-aligned headline with a small explainer paragraph floating in the section header's top-right corner, unconnected to any visual, is a tell. Stack vertically instead (headline, then body, max `65ch`) unless the right column genuinely carries a visual or interactive element.
-- **Micro-decoration inflation**, the middle-dot (`·`) rationed to ≤1 per metadata line, not the default separator for everything; decorative colored status dots before every nav item/list row/badge with no real state behind them; generic step labels (`Stage 1/2/3`, `Phase 01/02/03`, the step's own content is the label); photo-credit-style captions (`Field study no. 12 · Ines Caetano`) on stock/generated images with no real credited photographer; fake version footers (`v1.4.2 · last sync 4s ago`) on marketing pages; live-stock counters (`Reservation 412 of 800`) without real backing data.
-- **Filled-track comparison bars**, a large `bg-zinc-200`-style filled-background progress bar used only to compare two numbers is dashboard clutter on a landing page. Prefer a number + small icon, or a thin bar with no background track.
-- **Layout repetition tells**, more than 2 consecutive image+text zigzag sections (the 3rd reads as templated rhythm); more than one horizontal marquee per page; a long spec/list table with a hairline under every single row (pick one divider style used sparely, or switch to grouped chunks / a 2-col card grid / featured-vs-rest disclosure).
-- **Hero mechanical constraints**, headline ≤2 lines desktop, subtext ≤20 words and ≤4 lines, top padding capped around `6rem` (more reads as content floating mid-viewport, not breathing room, fix with font/asset scale, not padding), and ≤4 total text elements (eyebrow-or-brand-strip *or* neither, headline, subtext, CTAs). No trust micro-strip, pricing teaser, or feature-bullet list stuffed into the hero, those get their own section directly below it, including the "Used by" logo wall.
-- **CTA discipline**, button label must fit one line at desktop (shorten to ≤3 words or widen the button, never wrap); one label per intent across the whole page ("Get in touch" *or* "Contact us", not both scattered across nav/hero/footer).
-- **Button/ghost contrast**, verify CTA text is legible against its own background before shipping: white-on-white buttons, a `bg-white` CTA with a `text-white` label, and borderless ghost buttons over photographic backgrounds with no scrim/stroke are the recurring failure. WCAG AA (4.5:1 body / 3:1 large) applies to buttons, not just body text.
-- **Jane Doe effect**, generic placeholder names ("John Doe"/"Sarah Chan"), generic egg/default-user-icon avatars, fake-perfect round numbers (`99.99%`, `50%`), and startup-slop invented brand names ("Acme"/"Nexus"/"SmartFlow") all read as generated. Use specific, organic, locale-appropriate substitutes (`47.2%`, names/brands that sound real).
+- Repeated tile layouts can obscure which actions or facts matter. Compare the grouping with the relationships in the content.
+- Eyebrows, dividers, dot indicators, or motion can signal structure and state. Check whether every instance adds useful meaning. Treat the layout script's heuristic warnings as prompts for inspection.
+- Translucent surfaces can communicate depth. Inspect text, icons, focus and boundaries against the actual backgrounds, including scroll states and opaque fallbacks.
+- Display type, shadows and gradients can suit a concept. Check reading at size and zoom, meaningful contrast, and whether emphasis follows what the reader needs.
+- Review ornamental metrics, photo credits, testimonials and version labels against real sources. Label demonstration content clearly.
+- Check generic calls to action in context. A useful label communicates an action or destination and fits under text scaling.
+- Compare content density at narrow widths. Clear, readable headings and labels matter more than a fixed line count.
+- For image-led design, compare whether imagery helps tell the actual story or merely fills space. Preserve approved art and verify safe cropping and text contrast.
 
 ---
 
-## E. Typeface by role (stop defaulting to Inter)
+## E. Typeface examples by role
 
 - **Display (tech):** Neue Montreal, GT America, Bricolage Grotesque.
 - **Display (editorial/luxury):** Editorial New, Tiempos, GT Sectra, Playfair Display.
 - **Body (reading):** Tiempos/Lyon/Spectral/Cormorant (serif); Source Sans 3, Söhne (sans).
 - **Body (calm / wellness):** Neue Gstaad, humanist sans, soft apertures; health, eco, meditative surfaces.
 - **Functional UI:** IBM Plex Sans, Source Sans 3.
-- **Only from the client's identity:** Inter, Geist and Fraunces, when `DESIGN.md`, the tokens or the brand already commit to them; a `DESIGN.md` or tokens written in this same run exempt nothing unless they cite the client's identity, the owner's choice or the brief.
-- **Mono (flavor/metrics):** JetBrains Mono, GT America Mono, Söhne Mono.
-- **Never for body:** pixel/bitmap display faces (Geist Pixel) and any mono, logotype, code, and retro/zine campaigns only.
-- **2026 shift:** the field moved from geometric sans (Circular, Montserrat) to **neo-grotesque**, prefer Neue Montreal, Söhne, or the free Bricolage Grotesque for display/UI in systematic contexts.
-- **Anti-generic additions (2026-08):** mono com caráter: **Berkeley Mono** (usgraphics.com, paga; humanist-machine, terminal chic), **Departure Mono** (pixel-adjacent, grátis), **Commit Mono** (neutra, ligaturas opcionais, grátis); grotesks com identidade no **Fontshare (grátis)**: **Cabinet Grotesk** (terminais suaves, líder do "bouba grotesk"), **General Sans**, **Satoshi**. Regra: uma face "com opinião" no display OU no mono, nunca nas duas ao mesmo tempo.
+- **Functional and editorial choices:** Inter, Geist and Fraunces can be suitable when they match the hierarchy, tone and language coverage. Test with the content and type sizes the design uses.
+- **Fixed-width needs:** JetBrains Mono, GT America Mono and Söhne Mono are options for code, aligned metrics and expressive short labels. Check readability before using bitmap faces or monospace for sustained reading.
 
 ---
 
@@ -327,7 +287,7 @@ Targets (2026): **LCP ≤2.0s · INP ≤200ms · CLS <0.1**, on real-user data (
 
 ## I. Design systems & the patterns big companies define
 
-Gate 2 anchors to a named *product*; this is the named *systems* layer, the industry-standard design systems to anchor to (or adopt) per context, and the cross-cutting patterns they've standardized. **Anchor to the system that fits the register, not reflexively to a dev-tool one.**
+Gate 2 draws on familiar product patterns. This section maps established systems to contexts and summarizes shared conventions. For official component and pattern documentation by task, see [design-systems.md](design-systems.md).
 
 ### The systems, anchor to the one that fits the context
 | System | Company | Anchor it for | Signature it defined |
@@ -337,7 +297,7 @@ Gate 2 anchors to a named *product*; this is the named *systems* layer, the indu
 | Carbon | IBM | enterprise, data-dense B2B, compliance | role-based semantic color, grid-native, multi-theme |
 | Polaris | Shopify | commerce admin, merchant tooling | merchant-first language, framework-agnostic web components |
 | Fluent 2 | Microsoft | MS ecosystem, enterprise cross-platform | two-part elevation, semantic alias tokens, density |
-| Ant Design | Ant Group | high-density B2B data tables (React) | 12-col grid, dark-first, deep component APIs |
+| Ant Design | Ant Group | high-density B2B data tables (React) | 24-column grid, detailed data table APIs |
 | Lightning (SLDS 2) | Salesforce | Salesforce / enterprise multi-tenant | AI-ready tokens, framework-agnostic CSS |
 | Spectrum | Adobe | design tooling, premium-polish apps | expressive motion, accessible-contrast tokens |
 | Primer | GitHub | developer tools, code platforms | mono-friendly, Octicons, table/code-display |
@@ -350,8 +310,8 @@ Gate 2 anchors to a named *product*; this is the named *systems* layer, the indu
 ### Anchor vs. adopt vs. build (extends Phase 2)
 **Adopt is the default whenever a system is present**, inventing a palette *beside* an existing system is the single most common production regression. Only anchor-or-build when there is no system to adopt.
 - **Adopt wholesale** when the project already uses an established library (MUI/Material, Ant, Polaris, Mantine, Carbon-React, Fluent-React, shadcn/Radix): use its tokens, primitives, theming, **never a parallel palette** (the #1 Gate-3 → production drift).
-- **Anchor to** when you're *not* using that library: adopt its visual language, token naming, and pattern grammar as the bar (e.g. "anchored to Material 3 semantics"), implemented in your stack. The most common case.
-- **Build custom** only for art-direction or a true one-off, then use the §C 2026 defaults and still follow the token discipline below.
+- **Use a reference** for a concrete need such as selection behavior or form recovery. Adapt its structure and interaction to the project's primitives and retain the project's identity and token names.
+- **Build custom** only for art-direction or a true one-off, then use the token discipline below and consult §C for starting values if needed.
 
 ### Cross-cutting patterns the industry standardized (apply where they fit)
 - **Multi-tier tokens**, primitive (raw `blue-600`) → semantic (`color-primary`) → component (`button-bg`). One semantic change ripples everywhere; this is what makes theming work.
@@ -361,39 +321,18 @@ Gate 2 anchors to a named *product*; this is the named *systems* layer, the indu
 - **Density modes**, compact (data, mouse) · normal · cozy (touch, 48px targets); responsive.
 - **Dark mode first-class**, its own elevation (surfaces +5-8% luminance) and semantic overrides, not a `dark:` afterthought.
 - **Motion tokens**, duration (120/200/320ms) + named easing; prevents animation overload.
-- **Two-part elevation**, sharp key shadow + soft ambient (replaces the banned `0 4px 6px rgba(0,0,0,.1)`).
+- **Two-part elevation**, sharp key shadow + soft ambient. Use visual depth where it clarifies layer order.
 - **`:focus-visible`** baseline (Gate 3 numbers) · **container queries**, components respond to their container, not just the viewport (baseline 2026).
 
 ---
 
 ## J. Psychology of interface design (ethical) + dark-pattern bans
 
-The cognitive science under elite products, *why* the patterns in §F/§G work. Use it to design honestly. The **dark-pattern bans** below are where psychology gets turned *against* the user: instant rewrite, same severity as a critical slop/experience finding. (§F already owns the Doherty threshold, recognition-over-recall, and progressive disclosure, not repeated here.)
+Use a psychological mechanism when it helps explain a problem the audience has in context. [Design psychology](design-psychology.md) covers attention, mental models, memory, trust calibration, emotion and autonomy. Choose one mechanism and make a testable prediction. Record what the interface demonstrates and what remains uncertain until observed with the audience.
 
-### Principles → the design implication
-- **Gestalt, proximity / similarity / common region / closure / continuity.** Grouping is read from space, shared style, and shared boundaries: related fields ~24px apart, sections 80px+; same-type controls share one look; a card/fieldset groups better than spacing alone.
-- **Hick's law.** Decision time grows with options → show essentials, hide advanced behind "More"; ≤7 top-level nav items.
-- **Fitts's law.** Targets are faster when bigger/closer → primary CTA ≥48px, touch ≥44px; separate Delete from Save; primary actions in the thumb zone on mobile.
-- **Miller's law / chunking.** Working memory ~7±2 → chunk a 12-field form into three labeled groups; group dashboard metrics by category.
-- **Jakob's law.** Users expect your app to work like the ones they already know → follow category conventions (left-sidebar nav, familiar settings); deviate only with a user-facing reason.
-- **Tesler's law.** Complexity is conserved → absorb it into the system (smart defaults, auto-calculation), don't push it onto the user.
-- **Aesthetic-usability effect.** Polish buys leniency for minor friction, but never substitutes for honest interaction (Gate 5 still applies).
-- **Von Restorff (isolation).** The distinct item is remembered → exactly one emphasized primary action; don't paint everything the accent color.
-- **Serial position (primacy / recency).** First and last are remembered → most-important nav/list items first, next-most last.
-- **Peak-end rule.** An experience is judged by its peak and its end → design one delightful moment and a clean, reassuring finish (a confirmed success, not a trail-off).
-- **Zeigarnik + goal-gradient.** Unfinished tasks nag and nearness motivates → show "Step 3 of 5" and progress toward completion; never silently abandon an incomplete state.
-- **Cognitive load (intrinsic vs. extraneous).** Keep the inherent task as-is; strip the *extraneous*, clutter, jargon, needless steps.
-- **Fogg behavior model, B = Motivation × Ability × Prompt.** Put the prompt at the moment of intent, lower the effort, make the value real.
-- **Ethical persuasion (Cialdini, applied honestly).** Social proof (*named*, specific, "Trusted by 2,000+ teams", not "loved by millions"); authority (cite the real source/cert); scarcity (only when genuine); loss-aversion & framing (honest, gain-framed); anchoring (with a defensible reference). The signal must be **real**.
+For example, if a two-step transfer expects the user to remember the fee, show the amount and fee together at confirmation. Inspect both states and use a neutral task to see whether participants can explain what they will pay. For a cultural exhibit, compare whether composition makes the story interpretable in context. Ask the audience what they understood without supplying the intended answer.
 
-### Familiar first: evidence and limits
-
-- [Google Research, 2012](https://research.google/blog/users-love-simple-and-familiar-designs-why-websites-need-to-make-a-great-first-impression/): visually simple sites typical of their category were rated more beautiful; Google's summary places these judgments within 17 to 50 ms. Limit: beauty ratings of screenshots, no task performance.
-- [NN/g](https://www.nngroup.com/articles/satisfaction-vs-performance-metrics/): users preferred the better-performing design about 70% of the time (315 cases; better or worse than average on both), so preference and performance can diverge, mostly mildly. Test tasks, not only taste.
-- [Kuric et al., 2026 preprint](https://arxiv.org/html/2605.18311): across 78 preference tasks (2,073 people), model-simulated preferences matched the humans' first choice in 53%.
-- [MLLM as a UI Judge, 2025 preprint](https://arxiv.org/html/2510.08783v1): averaged over nine perception factors, the two best models matched human pairwise preference about 59% of the time (chance is 50%), near chance on ease of use, and better when the gap between the screens' human ratings was large.
-
-These decide usability and preference rules together with sourced market convention; one person's taste vote is not evidence for a skill rule (an owner's rejection still binds their own project). Convention exempts a slop-audit row only where that row says so. Record a deviation and its reason in `DESIGN.md`.
+Visual preference and usability can diverge. Brief screenshot exposures measure first impressions under study conditions. Browser inspection measures the UI under specific conditions. Task observations and participant reports provide different evidence. See [visual communication](visual-communication.md) for the research on first impressions.
 
 ### Dark patterns, banned (psychology used against the user)
 | Pattern | Tell | Do instead |
@@ -503,10 +442,9 @@ The output must *run on the first try*, not merely look right, the discipline be
 
 ## M. Reference-hunt site directory (Gate 2 live lookup)
 
-Live galleries to pull real, current references from during Gate 2, instead of anchoring off training-data
-memory alone. Grouped by what you're hunting for; each site is single-purpose, so pick by need, not habit.
+Optional sources for a specific visual or interaction question. Use the task and hypothesis to choose what to investigate.
 
-**General / curated galleries**, broad sweeps across categories, start here if the anchor is undecided
+**General and curated galleries**
 - [curated.design](http://curated.design/), web design
 - [godly.website](http://godly.website/), full sites
 - [minimal.gallery](http://minimal.gallery/), minimal/quiet register
@@ -574,8 +512,7 @@ memory alone. Grouped by what you're hunting for; each site is single-purpose, s
 - [iloveenhance.com](http://iloveenhance.com/), AI image enhance
 - cosmos, visual bookmarking/moodboard tool (verify current domain before citing)
 
-Use like §A anchors: pick 1-2 sites matching the brief's register, pull 2-3 concrete references, name what's
-being stolen (layout, motion, type pairing), never screenshot-and-clone wholesale.
+Note the observation and the role it can play in the brief. Study layout, motion or type as a technique and reproduce its effect with the project's content and visual language.
 
 ---
 
@@ -599,56 +536,15 @@ If ambiguous, ask once: *"Should this preserve the existing brand, or start visu
 
 ---
 
-## O. Characterful anchors, escaping the generic register (2026-08-21)
+## O. Composition studies
 
-When a brief says "não quero cara de IA", "com personalidade", "fora do padrão SaaS", or a §A anchor
-feels too safe, pull from this pool. These are PRODUCTION systems (2023-2026) whose identity survives
-the name-swap test. The pool informs the look; structure and interaction stay with the §A anchor. Values from teardowns (oh-my-design.kr, shadcn.io/design, Figma community): treat
-non-official hexes as `// approximate`, confirm against the live product before locking tokens.
+Use these mechanisms to sketch an alternative when message or hierarchy is open. Adapt the exercise with the project's own content.
 
-### Systems with strong personality
+- For a community exhibition, compare a single photograph with a caption against several smaller artifacts arranged by chronology. Look for the reading each sequence invites and test whether place and date remain easy to find.
+- For a crowded operations view, compare alignment and negative space against subtle group backgrounds. Inspect whether labels stay associated with their controls and urgent states still stand out.
+- For a media control layer, compare an opaque surface with translucent treatment over the same imagery. Confirm which depth cue matters, then test contrast and the opaque fallback.
 
-- **Wise** (rebrand 2023, Ragged Edge): lime `#9FE870` sobre forest `#163300`; Wise Sans 900 só em
-  display, Inter no produto; pill buttons; "graphic tapestries" de textura colada. Register: fintech
-  global product+marketing. Steal: par verde-sobre-verde de alto contraste como identidade inteira.
-- **Headspace** (rebrand Italic Studio, 2024): cream `#F9F4F2` + charcoal `#2D2C2B` (nunca preto puro)
-  + um azul de ação `#0061EF`; Aperçu custom; radius 8-32 (pill), hairline borders, quase sem sombra.
-  Register: wellness/consumer. Steal: calor como estrutura, não decoração.
-- **Perplexity** (2024): parchment `#FDFBFA` + teal único `#016A71`; pesos 400-500 apenas (hierarquia
-  sem bold); sidebar fixa ~260px, conteúdo max-width 900px. Register: AI product. Steal: "invisible
-  brand", identidade por restrição, não por ornamento.
-- **Toss** (TDS, fintech coreana): azul `#3182F6`; zero sombras (elevação por opacidade); margens
-  30-32px em números financeiros; espaço = segurança. Register: product-app financeiro denso.
-- **Cash App**: verde `#00E013` + citron `#D8FF14`; Cash Sans (base Klim/Söhne com pontuação
-  arredondada); raios 2px/20px/999px; profundidade por blocos de cor chapados. Register: consumer
-  fintech Gen-Z. Steal: tríade de raios disciplinada + flat colorblock.
-- **Duolingo** (design.duolingo.com): verde `#58CC02` como ÚNICO saturado permitido em display;
-  ilustração geométrica de 4 formas básicas. Register: consumer/edu. Steal: uma cor de progresso, o
-  resto neutro.
-- **LINE Seed** (seed.line.me, SIL OFL grátis): CJK+Latin harmonizados, 5 pesos; `#06C755`; flat.
-  Register: plataforma global multi-idioma. Steal: tipografia própria gratuita com identidade real.
-- **Gumroad** (redesign 2021): neo-brutalismo de produção: canvas cream ~`#F4F4F0` `// approximate`,
-  contornos pretos grossos, sombras offset duras, cor saturada como pontuação. Register: creator
-  commerce anti-SaaS. Caveat de usabilidade: brutalismo caótico derruba task-success em páginas densas.
-  Use "disciplined brutalism" (grid firme por baixo do ruído).
-- **Nubank** (Nu Sans por Blackletra, 2024; illustration system 3.0 da Polar): transparência como
-  conceito; ilustração trust-forward, não cartunesca. Register: fintech LATAM.
-
-### Movimentos vivos em produção (2025-2026)
-
-- **Warm paper / nature distilled**: terra, argila, grão de filme via CSS, formas orgânicas; só quando a identidade do cliente traz isso, nunca como padrão;
-  Rifle Paper Co., claude.ai da Anthropic. O contraponto direto ao "AI blandness".
-- **Terminal chic / technical mono**: Berkeley Mono/Departure Mono, ASCII/box-drawing como ornamento,
-  grids de alto contraste; dev tools indie, security startups. Sinal de credibilidade na subcultura
-  builder; crossover mainstream esperado 2026.
-- **Neo-brutalismo disciplinado**: Gumroad como poster child; bordas pretas + sombras offset SOBRE
-  grid rígido. Evitar em superfícies informacionalmente densas.
-
-### Como usar
-
-Gate 2: quando a direção está aberta e o brief pede personalidade, monte as 2-3 variantes pareando uma âncora §A
-(estrutura) com ≥1 referência de look deste pool (a fonte do Gate 1 prevalece quando existe; ex.: *Perplexity-restraint · Wise-directness · terminal-chic*), não só
-Linear/Stripe. §B continua dono do art-direction extremo; §O é para PRODUTO com identidade.
+Document the visual mechanism, the expected interpretation, and the evidence you can collect. [Visual communication](visual-communication.md) offers methods for preparing and comparing the studies.
 
 ---
 
@@ -681,10 +577,7 @@ meta-keywords-are-dead + canonical-best-practice guides. SEO is register-gated t
 carbondesignsystem.com, Shopify Polaris, fluent2.microsoft.design, Ant Design, Salesforce SLDS 2, Adobe
 Spectrum, GitHub Primer, Atlassian, Uber Base Web, Radix, shadcn/ui, Mantine) and the W3C Design Tokens
 Community Group (DTCG first stable spec, Oct 2025) plus the multi-tier-token / density / container-query
-writeups. §J (psychology, 2026-06-23) draws on the Laws of UX / IxDF / NN/g treatments of Gestalt, Hick,
-Fitts, Miller, Jakob, Tesler, Von Restorff, serial-position, peak-end, Zeigarnik, goal-gradient and the
-Fogg model, Cialdini's principles applied ethically, and the FTC/GDPR-flagged dark-pattern taxonomy
-(careerfoundry, usercentrics, arXiv). Persuasion is included only in its honest form; manipulation is banned.
+writeups. See [design psychology](design-psychology.md) and [visual communication](visual-communication.md) for primary sources and the scope of the findings used in §J.
 
 §M (reference-hunt site directory) is an operator-curated link list, added 2026-08-13 verbatim from a
 personal bookmark set, not independently re-verified per site. Confirm a site still resolves before citing

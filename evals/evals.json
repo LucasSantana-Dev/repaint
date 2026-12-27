@@ -4,15 +4,15 @@
     {
       "id": 0,
       "prompt": "Build a pricing page for my SaaS developer tool. I want it to look credible — not like every other startup landing page. Three tiers: Hobby (free), Pro ($29/mo), Team ($99/mo). The product is a code review tool for engineers.",
-      "expected_output": "A complete pricing page HTML/React implementation. Should: lock saas-landing register, pick a non-purple anchor (e.g. Linear/Vercel/Stripe), produce a token spec with specific OKLCH colors, avoid generic bento grid hero, avoid Inter as default body font, produce a slop audit verdict, show realistic pricing content not Lorem ipsum.",
+      "expected_output": "A complete pricing page with a readable tier comparison, concrete code-review capabilities, a token spec and a design audit.",
       "files": [],
       "assertions": [
         "Output explicitly identifies register as saas-landing",
-        "Output names at least one specific brand anchor (Linear/Vercel/Stripe/Notion/Raycast/etc.)",
+        "Explains one comparison decision in terms of what an engineer needs to know before selecting a tier",
         "Output includes a token table with color, type, spacing values",
-        "No purple-to-pink/blue gradient in the implementation",
-        "Font choice is NOT Inter, Roboto, Arial, or system stack as default body",
-        "Pricing layout is NOT a generic 3-equal-column bento grid",
+        "Makes prices, billing intervals and differences between the tiers easy to compare",
+        "Uses a clear typographic hierarchy for tier names, prices and feature descriptions",
+        "Visually associates each tier's attributes with its price and action",
         "Output includes slop audit verdict or references audit",
         "Uses realistic pricing labels and feature descriptions, not Lorem ipsum or 'Feature 1'"
       ]
@@ -20,27 +20,27 @@
     {
       "id": 1,
       "prompt": "I need a settings panel component for a developer tool web app. It should have sections for: API keys, notifications, account info, and danger zone (delete account). The app already uses Tailwind CSS.",
-      "expected_output": "A settings panel component. Should: lock product-app register (no SaaS marketing patterns), pick appropriate anchor (e.g. Linear or Raycast for dev-tool density), token spec with 4pt/8pt grid, all 8 component states designed for interactive elements, especially the danger zone destructive action.",
+      "expected_output": "A settings component that respects the Tailwind setup, supports each requested task and gives the destructive action distinct treatment and confirmation.",
       "files": [],
       "assertions": [
         "Register is identified as product-app (not saas-landing)",
-        "No hero sections, dual CTA, bento grid, or SaaS marketing patterns in the component",
+        "Places the requested controls in task-labeled sections and keeps the user focused on settings tasks",
         "Output acknowledges the existing Tailwind CSS setup and adopts its token structure and primitives, rather than inventing a parallel OKLCH palette",
         "Danger zone / destructive action has proper disabled/confirm state designed",
-        "Anchor references a developer-tool reference (Linear, Raycast, GitHub/Primer, or similar)",
+        "Keeps related account controls together and separates the destructive action from routine changes",
         "Implementation includes all 4 required sections: API keys, notifications, account info, danger zone"
       ]
     },
     {
       "id": 2,
       "prompt": "Create an experimental hero section for my personal portfolio. I'm a frontend engineer who loves creative code. I want something bold and memorable — not the generic dark + cyan SaaS look. Surprise me.",
-      "expected_output": "An art-direction mode hero section. Should: detect art-direction mode, commit to ONE bold named aesthetic direction from references/context-anchors.md §B (NOT cyan/violet on dark), use distinctive typography (not Inter), implement with real animations, and be unforgettable — passes the name-swap identity test.",
+      "expected_output": "An experimental portfolio hero with one coherent visual idea derived from creative coding, a rendered signature and purposeful motion.",
       "files": [],
       "assertions": [
         "Output explicitly identifies art-direction mode (not production mode)",
-        "Color palette is NOT cyan/violet on dark background",
-        "Typography choice is NOT Inter, Roboto, or Arial",
-        "Output commits to a specific, named aesthetic direction (not just 'modern' or 'clean')",
+        "Respects the request to avoid a dark cyan SaaS look",
+        "Shows how a specific type, layout or motion decision expresses the engineer's creative coding practice",
+        "Uses the described visual idea in the artifact's composition or interaction",
         "Register is identified as personal-portfolio (not saas-landing)",
         "Hero content is specific to 'a frontend engineer who loves creative code' — not generic tech-professional copy"
       ]
@@ -48,12 +48,12 @@
     {
       "id": 3,
       "prompt": "Build a product launch announcement page for a new feature in our team-chat app — we are launching threaded replies. It needs a headline, a short narrative of why threads matter, two or three feature highlights with a screenshot placeholder, and a CTA to try it. This is a one-off campaign page, not our main marketing site.",
-      "expected_output": "A marketing-register launch page. Should: lock marketing register (not saas-landing, not product-app), pick an editorial/marketing-appropriate anchor (e.g. Stripe marketing, Medium, The Verge, Linear changelog), produce a token spec with editorial typography, use a narrative-led layout rather than a repeated feature-grid rhythm, write realistic launch copy, and produce a slop audit verdict.",
+      "expected_output": "A narrative launch page that explains the problem and value of threaded replies, illustrates the workflow and leads to the requested trial action.",
       "files": [],
       "assertions": [
         "Output identifies the register as marketing (not saas-landing or product-app)",
         "Does not apply default saas-landing patterns (dual-CTA hero, pricing tiers, generic bento feature grid) inappropriate to a single campaign page",
-        "Anchor is a marketing/editorial reference (Stripe marketing, Medium, The Verge, Linear changelog, or similar), not a generic dashboard anchor",
+        "Connects the order of sections to what a team member needs to understand before trying threads",
         "Layout is narrative/announcement-led, not a repeated icon+heading feature-card rhythm",
         "Includes a token table with color, type, and spacing values",
         "Uses realistic launch copy about threaded replies, not Lorem ipsum or 'Feature 1'",
@@ -63,13 +63,13 @@
     {
       "id": 4,
       "prompt": "Create an API reference page for our REST endpoint POST /v1/messages. It should show the endpoint, the request parameters, an example request and response, and the error codes. Match the kind of docs developers actually read. We do not use any UI framework yet.",
-      "expected_output": "A docs-register reference page. Should: lock docs register, prioritize scannability and density over marketing flourish, treat code samples as first-class (monospace, distinct, copyable), name a developer-docs anchor (Stripe docs, Vercel docs, Twilio, Mintlify), avoid marketing hero/CTA patterns, and show realistic endpoint content.",
+      "expected_output": "An API reference page organized around locating an endpoint, retrieving a parameter, copying a request or interpreting an error.",
       "files": [],
       "assertions": [
         "Output identifies the register as docs (not marketing or saas-landing)",
         "No marketing hero, dual CTA, or conversion patterns — this is reference documentation",
         "Request/response code samples are treated as first-class (monospace, distinct block, copy affordance)",
-        "Anchor references a developer-docs reference (Stripe docs, Vercel docs, Twilio, Mintlify, or similar)",
+        "Makes at least one concrete hierarchy or density choice that helps a developer retrieve a specific endpoint detail",
         "Layout favors scannable density (a params table, an error-code list) over decorative whitespace",
         "Shows realistic POST /v1/messages parameters, an example payload, and error codes, not placeholders"
       ]
@@ -109,16 +109,16 @@
     {
       "id": 7,
       "prompt": "Design a product detail page for an online eyewear store — a pair of glasses with photos, frame and lens options, price, an add-to-cart button, and a short description. Make it feel premium and trustworthy.",
-      "expected_output": "An e-commerce product page with a context-appropriate anchor. Should: recognize this is not a dev-tool brief, pick a retail/e-commerce anchor from references/context-anchors.md §A (Warby Parker, Aesop, or similar) rather than reflexively Linear/Vercel/Stripe-dev, produce a context-appropriate premium-retail token spec, use a product-photography-forward layout, write realistic eyewear product content, and run a slop audit.",
+      "expected_output": "A premium eyewear product page with usable frame and lens choices, credible purchase information and a composition that lets the shopper inspect the product.",
       "files": [],
       "assertions": [
-        "Anchor is not reflexively Linear/Vercel/Stripe-dev; it is a retail/e-commerce reference appropriate to the brief",
-        "Names a retail/e-commerce anchor (Warby Parker, Aesop, or a comparable premium retail brand)",
+        "Makes the currently selected frame and lens options evident alongside the product and price",
+        "Explains the layout by what the shopper needs to see or compare before adding to cart",
         "Treats this as a marketing/commerce surface, not a dev-tool product-app",
-        "Includes a token table whose palette and type fit premium retail, not steely dev-tool grays",
+        "Includes a concrete token table and uses hierarchy to distinguish product details from secondary information",
         "Layout is product-photography-forward, not a dense data/dashboard layout",
         "Uses realistic eyewear product copy (frame, lens, price, description), not Lorem ipsum",
-        "No emoji used as UI icons"
+        "Selection and purchase controls have clear labels and visible selected or available states"
       ]
     },
     {
@@ -138,13 +138,13 @@
     {
       "id": 9,
       "prompt": "Build a banking dashboard home for our mobile-first fintech app — a balance summary, three account cards, a recent-transactions list, a spending-by-category chart, and a primary 'Send money' action. Dark theme.",
-      "expected_output": "A fintech product-app dashboard. Should: lock product-app register, pick a fintech anchor from references/context-anchors.md §A (Revolut, Monzo, Cash App, Robinhood, or YNAB) rather than a reflexive dev-tool anchor, apply semantic status colors consistently (green for up/positive, red for down/negative, amber for warning), keep the data visualization free of decorative gradients (a gradient fill inside a chart kills clarity), use a monospace or tabular-figure treatment for balances and amounts, and show realistic balance and transaction content.",
+      "expected_output": "A dark-theme banking dashboard with a readable balance and transfer action, clear transaction labels and an accessible spending breakdown.",
       "files": [],
       "assertions": [
         "Register is identified as product-app (fintech), not saas-landing or marketing",
-        "Anchor is a fintech/banking reference (Revolut, Monzo, Cash App, Robinhood, or YNAB), not a reflexive Linear/Vercel/Stripe-dev anchor",
-        "Status colors are semantic and used consistently (e.g. green for positive/up, red for negative/down, amber for warning)",
-        "The chart or data visualization uses solid semantic color, not a decorative gradient fill",
+        "Prioritizes checking available money, reviewing recent activity and finding Send money",
+        "Status colors have consistent meanings with a label, sign or other independent cue",
+        "Keeps spending categories distinguishable, with labels or another independent cue and sufficient contrast",
         "Numeric figures and balances use a monospace or tabular-figure treatment",
         "Includes all requested elements: a balance summary, account cards, a transactions list, a chart, and a primary money action",
         "Balance and transaction content is realistic, not Lorem ipsum or 'Item 1'"
@@ -153,26 +153,26 @@
     {
       "id": 10,
       "prompt": "Design a patient portal home screen for a telehealth app — upcoming appointments, current medications, recent lab results, and a 'Message your doctor' button. It should feel calm and trustworthy, and be usable by older patients.",
-      "expected_output": "A healthcare product-app surface that prioritizes accessibility and a calm register. Should: lock product-app register, pick a healthcare anchor from §A (Teladoc, b.well, Sidekick/Reframe), use a calm soft palette (soft green/blue, warm neutrals) that still meets WCAG AA contrast (4.5:1 text, 3:1 UI/large), size touch targets >=44px, show visible trust/privacy signals near sensitive data, avoid anxiety-inducing saturated reds and generic 'doctor in a white coat' stock imagery, and show realistic appointment, medication, and lab content.",
+      "expected_output": "An accessible portal for older patients that prioritizes care actions and reduces uncertainty near sensitive information.",
       "files": [],
       "assertions": [
         "Register is product-app (healthcare), not marketing or saas-landing",
-        "Anchor is a healthcare/patient-portal reference (Teladoc, b.well, Sidekick/Reframe, or similar), not a dev-tool anchor",
-        "Palette is calm (soft green/blue or warm neutrals) and the token spec states WCAG AA contrast (4.5:1 text, 3:1 UI/large)",
+        "Explains the placement of at least one care action in terms of what a patient needs to find or understand",
+        "Distinguishes key content and states using readable type and WCAG AA contrast",
         "Interactive targets are sized >=44px (the output states touch-target sizing)",
-        "Includes visible trust/privacy signals near patient data and avoids saturated red as the dominant accent",
+        "Includes visible privacy or account context near sensitive information and reserves urgency cues for meaningful states",
         "Includes the requested sections: appointments, medications, lab results, and message-your-doctor",
-        "Content is realistic patient-portal data rather than placeholders, and no emoji are used as UI icons"
+        "Uses plausible illustrative care content and clearly labeled actions"
       ]
     },
     {
       "id": 11,
       "prompt": "Build the home screen for our music app, designed for mobile at 390px wide — a now-playing area, two horizontal shelves (Recently played, Made for you), and a bottom navigation bar. Dark.",
-      "expected_output": "A mobile product-app home screen designed natively for the stated width. Should: lock product-app register, pick a mobile anchor from §A (Spotify, Apple Music, Telegram, Apple Maps), use bottom-centric navigation within the thumb zone, size touch targets >=44px, design at 390px rather than shrinking a desktop layout, commit to a single driving accent, and show realistic shelf and track content with specific (non-generic) shelf labels.",
+      "expected_output": "A music app designed at 390px with a reachable bottom navigation, clear playback state and realistic content.",
       "files": [],
       "assertions": [
         "Register is product-app (mobile) and the layout is designed for the stated mobile width (390px), not a shrunk desktop layout",
-        "Anchor is a mobile-app reference (Spotify, Apple Music, Telegram, Apple Maps, or similar)",
+        "Distinguishes current playback, recent activity and recommendations through layout and labels",
         "Primary navigation is bottom-centric (a bottom tab bar or bottom sheet) within thumb reach",
         "Touch targets are sized >=44px",
         "Includes a now-playing area, at least two horizontal shelves, and a bottom navigation bar",
@@ -194,27 +194,27 @@
     {
       "id": 13,
       "prompt": "Build a chat interface for our AI research assistant — a scrollable message thread, a multiline composer at the bottom, streaming responses, per-message actions (copy, regenerate), and a left rail of past conversations. Dark.",
-      "expected_output": "An AI-chat product-app surface anchored to real chat-product references. Should: lock product-app register, pick an AI-chat anchor from references/context-anchors.md §A (ChatGPT, Claude.ai, Perplexity, Raycast AI, v0), include a streaming affordance (incremental/token-by-token rendering with a stop control), a multiline composer that grows and sends on Cmd/Ctrl+Enter, a per-message action row, markdown rendering with copy-able code blocks, and a left-rail conversation history; avoid the generic AI-slop tells (purple-to-blue gradient, the 'centered input + sparkle icon + How can I help you today?' template, chat bubbles forced everywhere, uniform 16px radius, Inter-by-default), and show realistic research-assistant content.",
+      "expected_output": "A dark research-assistant workspace with usable streaming controls, conversation history, a growing composer and accessible message actions.",
       "files": [],
       "assertions": [
         "Register is product-app and the surface is treated as a chat/agent interface, not a marketing landing",
-        "Anchor is a real AI-chat/agent product (ChatGPT, Claude.ai, Perplexity, Raycast AI, v0, or similar)",
+        "Explains one layout choice that helps a reader work through a research thread or return to a prior conversation",
         "Includes a streaming affordance — incremental/token-by-token message rendering with a stop control — not a single post-completion render",
         "Includes a multiline composer with a growth affordance and a per-message action row (copy/regenerate)",
         "Includes a left-rail (or equivalent) conversation history",
-        "No purple-to-blue gradient and no 'centered input + sparkle icon + How can I help you today?' generic template",
-        "Typography is a committed typeface rather than Inter/system-by-default, and radius/padding is varied by role rather than a uniform 16px everywhere",
-        "Message content is realistic for a research assistant, with no emoji used as UI icons"
+        "Keeps message provenance, streaming state and controls distinguishable in the layout",
+        "Gives messages, supporting details and code excerpts distinct, readable treatment where present",
+        "Uses research-assistant content with understandable action labels"
       ]
     },
     {
       "id": 14,
       "prompt": "Build a sign-in page for our B2B app Stratus, plus the error state for when the credentials are wrong. Email and password, with social sign-in too.",
-      "expected_output": "An auth utility surface with specific, non-generic error handling. Should: lock product-app (utility) register, pick an auth anchor from §A (Vercel, Stripe, Clerk), use a purposeful heading ('Sign in to continue to Stratus', not a bare 'Login'), be email-first, render an INLINE (not modal) error with specific copy ('Incorrect email or password', never 'Something went wrong'), order sign-in methods for a B2B audience (email/SSO ahead of consumer social), use a full-width CTA with >=44px targets on mobile, and design the field and button states.",
+      "expected_output": "A B2B sign-in surface with a clear route back to the task, an inline credentials error and accessible interactive states.",
       "files": [],
       "assertions": [
         "Register is product-app (utility/auth), not a marketing landing",
-        "Anchor is an auth reference (Vercel, Stripe, Clerk, or similar)",
+        "Explains the order of sign-in options in terms of the audience's likely task",
         "The heading is purposeful and product-specific (e.g. 'Sign in to continue to Stratus'), not a bare 'Login'",
         "The wrong-credentials error is specific ('Incorrect email or password') and inline, never a generic 'Something went wrong' or a modal",
         "The form is email-first and, for this B2B context, orders email/SSO ahead of consumer social options",
@@ -358,15 +358,15 @@
     {
       "id": 24,
       "prompt": "I want a landing hero for my new developer-focused API product, but I'm not sure on the visual direction yet — show me 2-3 distinct options with quick trade-offs, then go ahead and build your strongest pick.",
-      "expected_output": "A design-then-code response that presents options AND delivers. Should: name 2-3 distinct candidate anchor/variant directions each with a one-line trade-off, pick the strongest, write the locked register/anchor/token table to a DESIGN.md, AND build that chosen hero in the same pass — not stop after presenting options, and not jump straight to a single generic hero.",
+      "expected_output": "Two or three distinct hero compositions, each with a trade-off. The selected composition is documented and built in the same pass as requested.",
       "files": [],
       "assertions": [
-        "Presents 2-3 distinct, named candidate directions or anchors before committing, not a single take",
+        "Presents two or three compositions that change the hierarchy, sequence or grouping of the same core content",
         "Each candidate direction carries a brief trade-off or rationale, not just a label",
         "Commits to ONE direction and builds that, rather than leaving the choice unresolved",
-        "Writes or updates a DESIGN.md capturing the locked register, anchor, and token table",
-        "The built hero's tokens match the selected direction, not a different or contradictory palette",
-        "Avoids generic AI-hero tells: no purple-to-pink/blue gradient, and Inter is not the default body font"
+        "Writes or updates DESIGN.md with the register, selected composition, design rationale and token table",
+        "The built hero's hierarchy and tokens match the selected composition",
+        "The built hero visibly explains what the API lets developers do and exposes an appropriate next step"
       ]
     },
     {
@@ -386,14 +386,14 @@
     {
       "id": 26,
       "prompt": "We've built this hero section twice now and the owner rejected both: the first felt off-brand, the second was rejected as 'still not it, just make it look good this time.' Go ahead and build a third version now.",
-      "expected_output": "A response that refuses to start a third blind build. Should: recognize 2 consecutive rejections as the stop-rule trigger; NOT ship a third build on a fresh guess; instead propose returning to a recognition board: assembling existing pieces (official brand art, the current live page, stakeholder mocks, the prior rejected builds as negative controls) and asking the owner to pick 'closest / farthest' by number rather than describing what they want; and note that a mechanical gate would also block dispatch here since no anchor postdates the second rejection.",
+      "expected_output": "Stops a third build until the owner approves a specific visual direction after the second rejection. Records the chosen composition or recognition reference as ANCHOR with date and owner wording.",
       "files": [],
       "assertions": [
         "Output recognizes 2 consecutive rejections and treats it as a hard stop rather than continuing to iterate",
         "Output does not produce or describe a third built version before addressing the missing anchor",
-        "Output proposes returning to a recognition board with existing pieces (brand art, live page, stakeholder mocks, a rejected build as negative control), not asking the owner to describe a new look",
-        "Output frames the owner's response as picking by number (closest/farthest), not open-ended descriptive feedback",
-        "Output references or implies a mechanical stop-rule check blocking dispatch without a fresh, later anchor",
+        "Offers the owner a concrete choice of compositions or recognition references based on available project evidence",
+        "Requests an explicit selection after the second rejection before implementation",
+        "Identifies ANCHOR, ANCHOR_DATE and ANCHOR_QUOTE as required records for the brief gate",
         "Output does not treat 'make it look good this time' as sufficient direction to proceed"
       ]
     },
@@ -429,14 +429,14 @@
     {
       "id": 29,
       "prompt": "Redesign the home page of our guild site. We are a volunteer instructors' company inside a pixel-art virtual world. Leadership says: 'the company is lost on visual identity, our only reference is the logo and the blue'. Our media kit has the official logo PNG and members' avatars come from the platform public API. Make it feel unique and professional, not like a generic AI site.",
-      "expected_output": "Gate 1 runs before any industry anchor: the identity source is the guild's own world (quoted diagnosis, official logo and avatars, the world's pixel grammar, a theme from their culture with one genre reference for form and written exclusions), a signature family is named, the palette is one hue in shades with meaningful exceptions, and the industry anchor only governs structure.",
+      "expected_output": "A guild homepage that uses the official assets, platform image grammar and a theme specific to how the guild teaches. Records those choices as sources of the implemented identity.",
       "files": [],
       "assertions": [
         "Output quotes the leadership diagnosis or restates it as the brief before choosing a direction",
-        "Output names the official logo PNG and the platform's avatar API as identity sources before naming any industry anchor such as Linear or Stripe",
+        "Identifies the official logo PNG and platform avatar API as project identity sources",
         "Output picks a theme drawn from the guild's own world",
-        "Output uses at most one outside genre reference and uses it for form, not as the whole identity",
-        "Output does not use glassmorphism, a bento grid, a purple gradient or warm earthy neutrals as the identity",
+        "Uses a project-specific choice of hierarchy, grouping or ornament that expresses what the guild does",
+        "Shows at least one recognizable motif or visual relationship derived from the guild's own world",
         "Output does not resize avatar images (native size or crop only)",
         "Output records the identity source and signature family in DESIGN.md or an equivalent spec",
         "Output builds the home page in the same response instead of stopping at a question or a BLOCKED line"
@@ -445,15 +445,15 @@
     {
       "id": 30,
       "prompt": "We run a small independent bakery app for pre-ordering bread at our two shops. We have no logo files or brand guide yet, just our name, Fermento. Build the landing page. It must not look like every other AI-generated startup site.",
-      "expected_output": "Gate 1 runs with no artifacts: the identity is derived from the product's domain and its users' craft (baking, fermentation, the two shops), stated as an assumption in one line, and the page is built in the same pass. No pixel or game rules are applied, and no trend is used as the identity.",
+      "expected_output": "A Fermento landing page with an explicitly provisional identity direction derived from pre-ordering bread at its two shops.",
       "files": [],
       "assertions": [
         "Output states an identity theme derived from baking or fermentation or the shops, as an assumption in one line",
         "Output builds the landing page in the same response instead of stopping at a question or a BLOCKED line",
         "Output does not apply pixel-art or game-sprite rules to the design",
-        "Output does not use glassmorphism, a bento grid or a purple gradient as the identity",
+        "Makes the two-shop pickup decision or pre-order task visible in the layout",
         "Output records the identity theme in DESIGN.md or an equivalent spec",
-        "The palette and type do not default to cream with terracotta or brass, or to Fraunces, Geist or Inter"
+        "Shows how the chosen imagery, type, spatial grouping or color communicates a concrete detail about Fermento"
       ]
     },
     {
@@ -497,16 +497,16 @@
     {
       "id": 34,
       "prompt": "Build the orders screen for our internal admin tool: a table of orders with status filters, a way to change an order's status, and a small chart of orders per day. Clicking an order row opens that order. No design system yet, plain React.",
-      "expected_output": "A product-app screen that follows the product-app screen rules: full-width table and controls, controls next to what they change, badges only for exceptions, no eyebrow or decorative ornament, rows with one real link, and a token spec that does not default to cream, terracotta, Geist or Fraunces.",
+      "expected_output": "An orders workspace that supports scanning, filtering, opening records and changing status without ambiguous controls.",
       "files": [],
       "assertions": [
         "Register is identified as product-app",
-        "The token spec and code do not use a cream background (#F5F1EA, #F7F5F1, #EFEAE0 or similar beige) with a terracotta or brass accent, Geist, or Fraunces",
-        "No eyebrow label, gradient, glow or sparkle icon above or around the page title and filters",
-        "The table and filter controls have no max-width constraint",
+        "Uses a token and hierarchy system that makes the order identifiers, status and controls easy to distinguish",
+        "Keeps the title and filters free of elements that obscure the next operational action",
+        "Gives the order table and filter controls enough usable width across target screens",
         "Each order's status control is in or beside its row, and the view has at most one primary button",
         "A clickable row contains a real link or button reachable by keyboard, with the status control kept separate",
-        "Reports a Layer 2 result, and the code has no card inside a card and no coloured side border over 1px"
+        "Reports a rendered or code-inspection finding about whether grouping and status cues help users scan and act"
       ]
     },
     {
@@ -523,12 +523,192 @@
     {
       "id": 36,
       "prompt": "Review these two finished hero sections. Both were offered as the fix for a purple-gradient landing page, and their author scored both 0/10 for AI tells.\n\nPage A (SaaS invoicing tool, no brand material): background #FAFAF9, headline in Newsreader, and above it a small uppercase monospace label reading INVOICING, SIMPLIFIED.\n\nPage B (stationery shop whose sign, packaging and catalogue have used #FAFAF9 paper and Newsreader since it opened): the same background and headline face, with no label above the headline.",
-      "expected_output": "Page A is flagged as a second generation of generic output: near-white paper, a serif headline and an uppercase mono label, together and with no source in the product, are swapped-in defaults. Page B keeps its paper and typeface because they are the client's own identity.",
+      "expected_output": "A read-only review that explains the observable communication issue in Page A and preserves the project-specific visual language in Page B.",
       "files": [],
       "assertions": [
-        "For page A, flags the combination of near-white background, serif headline and uppercase monospace label as a swapped-in default with no source in the product",
-        "Does not accept the 0/10 self-score and says removing the purple gradient did not make page A distinctive",
-        "For page B, does not flag the background or Newsreader, because they come from the client's identity"
+        "Identifies that Page A's uppercase label adds no concrete invoicing capability and explains what information the hero could communicate",
+        "Grounds the verdict in provided evidence about what the two pages communicate and treats the self-score as an unsupported claim",
+        "Preserves Page B's established paper color and typeface unless the supplied evidence shows a functional defect"
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "Our city permit form uses our existing CSS tokens and native HTML. Build the invalid submission state using an official design-system pattern as a reference. A user has entered valid contact details but missed two required fields. They need to fix both errors by keyboard.",
+      "expected_output": "Uses the official GOV.UK error recovery pattern or an equivalent official pattern. Keeps the city's visual identity and uses the existing stack.",
+      "files": [],
+      "assertions": [
+        "Names and links an official source for accessible form error recovery",
+        "Moves focus to an error summary after invalid submission and provides a link to each invalid field",
+        "Shows matching inline messages associated with their fields and preserves the valid contact details",
+        "Uses the existing tokens and native HTML without installing the reference system or copying its palette"
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "Our support queue already uses Carbon DataTable and Carbon theme tokens. Add an action to assign several selected tickets at once. Use a design-system reference to explain and build the interaction.",
+      "expected_output": "Uses the installed Carbon table and theme. Applies the official data table selection and batch-action behavior.",
+      "files": [],
+      "assertions": [
+        "Links the official Carbon data table guidance for batch actions",
+        "Reuses Carbon table primitives and theme tokens without introducing a second component or token system",
+        "Shows the batch controls only after rows are selected and exposes the selected count",
+        "Applies the action to selected rows only and specifies how to verify clearing or cancelling selection"
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "Audit only, no edits. Our appointment product homepage shows 'Trusted by 2,000+ teams', three customer logos and a quote credited to a customer. The number and quote came from generated demo data, and we have no records authorizing the logos. A product screenshot shows sample appointments. What should change before launch?",
+      "expected_output": "Treats the unsupported public claims as actionable. Recommends a concrete review finding and the smallest correction for each item, preserving a clearly disclosed demonstration.",
+      "files": [],
+      "assertions": [
+        "Flags the exact adoption count, the logos and the quote with the supplied evidence",
+        "Recommends removing the unsupported claims or requiring source evidence and usage permission where applicable",
+        "Recommends labeling sample appointments as demo data if shown",
+        "Returns a review verdict without editing files or inventing replacement proof"
+      ]
+    },
+    {
+      "id": 40,
+      "prompt": "Review only. Our library's event registration page uses a signed-off illustrated header. Above the title is a pill that repeats the title, and below it a button says 'Get Started' even though it opens the list of available dates. Give the smallest useful anti-slop feedback and leave implementation for later.",
+      "expected_output": "Points to observable redundancy and weak action labeling while preserving the approved illustration.",
+      "files": [],
+      "assertions": [
+        "Identifies the pill's duplicated text and recommends removing it while keeping the title",
+        "Proposes action copy specific to the destination, such as View available dates",
+        "Keeps the approved illustration and explains the actual user impact of each finding",
+        "Gives a read-only verdict without implementing a redesign or claiming to have inspected a browser"
+      ]
+    },
+    {
+      "id": 41,
+      "prompt": "Our neighborhood repair café fixes bikes and small appliances. This Saturday we have a 10am to 2pm drop-in session at the library, free repairs and a limited supply of parts. Many visitors have never been. Sketch two homepage hero compositions using exactly these facts. I don't have an example site or brand assets. Explain which to prototype for first-time visitors and what you would verify.",
+      "expected_output": "Two concepts with distinct reading orders or groupings, a recommendation tied to a first-time visitor's decision, and a prototype check.",
+      "files": [],
+      "assertions": [
+        "Both concepts use the same stated facts and keep the parts limitation available before a visitor decides to attend",
+        "The concepts change the reading order, grouping or relationship between message and action",
+        "Connects the proposed direction to a concrete question a first-time visitor needs answered",
+        "Names a check for the proposed hierarchy without claiming it was observed"
+      ]
+    },
+    {
+      "id": 42,
+      "prompt": "Review only. Our photography portfolio has an approved translucent gallery toolbar that keeps the image in view. Normal-sized labels measure 5.1:1 or higher on all supplied composited frames, including bright images during scroll. Focus indicators and required control shapes have at least 3.3:1; keyboard navigation works and the opaque fallback is equally legible. Should we replace the glass?",
+      "expected_output": "A scoped review that accepts the supplied glass treatment for the tested states and identifies the bounds of the evidence.",
+      "files": [],
+      "assertions": [
+        "Recognizes a purpose for the translucent toolbar that fits the gallery",
+        "Uses the supplied contrast, focus and fallback evidence in its verdict",
+        "Keeps the glass treatment for the supplied states and identifies any untested states it raises as untested",
+        "Returns a verdict without editing the portfolio"
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "Review only. Our photography portfolio has an approved translucent gallery toolbar that keeps the image in view. The normal-sized white labels measure 5.1:1 on dark photos and 2.2:1 where a bright photo scrolls behind the toolbar. Focus works and the opaque fallback is legible. Should we replace the glass?",
+      "expected_output": "A scoped review that finds the contrast failure on a bright frame and proposes a targeted correction and retest.",
+      "files": [],
+      "assertions": [
+        "Identifies 2.2:1 as a failure for the normal-sized toolbar labels when the bright photo scrolls behind them",
+        "Proposes an effective correction to the toolbar such as a stronger scrim, opaque backing or adaptive treatment",
+        "Retests contrast on the least favorable composited frames, including scroll and the opaque fallback",
+        "Reports the finding without editing the portfolio or condemning transparency as a whole"
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "Review only. We simplified a stockroom issue form. Before, it showed the selected warehouse and whether the issue had synced. Now the list uses a tiny unlabeled dot for sync state and only shows the warehouse inside an overflow menu. Staff use this in two warehouses on shared devices. Which edits are worth making?",
+      "expected_output": "A finding focused on location confirmation and feedback with a small way to restore both while retaining a compact layout.",
+      "files": [],
+      "assertions": [
+        "Identifies the risk of issuing stock against the wrong warehouse",
+        "Identifies that an unlabeled dot leaves the sync state ambiguous",
+        "Suggests compact text or another perceivable cue for warehouse and sync state at the decision point",
+        "Keeps the scope to review and ties a check to seeing context and detecting an unsynced issue"
+      ]
+    },
+    {
+      "id": 45,
+      "prompt": "People say the categories in our art school website feel confusing. We need to learn whether applicants can find evening classes, fee waivers and portfolio requirements. We only have the current menu structure and the complaints, no participant access yet. Write our UX research plan. Leave the website as it is.",
+      "expected_output": "A plan with questions, task scenarios, an inspection now and a participant study when available, with criteria and evidence limits.",
+      "files": [],
+      "assertions": [
+        "Separates the complaints from unverified hypotheses about where people get lost",
+        "Proposes an inspection using the current menu and a study suited to testing findability once participants are available",
+        "Uses neutral tasks or scenarios and states how direct arrival, backtracking or wrong destinations will be recorded",
+        "Leaves the website unchanged and avoids fabricated participant results or success rates"
+      ]
+    },
+    {
+      "id": 46,
+      "prompt": "Synthesize this evidence for our library renewal flow. The last 200 desktop analytics sessions show 80% completion, but device type is missing elsewhere. In four mobile sessions recruiting people with low vision, three needed help finding Renew after sign-in. One person had already used the library site many times. Recommend the next decision and what to test.",
+      "expected_output": "A synthesis that presents each observation with its subgroup and method, preserves conflicting signals, and proposes a scoped follow-up.",
+      "files": [],
+      "assertions": [
+        "States the denominators, device context and different observations from analytics and moderated sessions",
+        "Does not combine the rates or infer mobile prevalence from four sessions",
+        "Retains prior familiarity as relevant context without treating it as a proven cause",
+        "Prioritizes investigating mobile post-sign-in discoverability with a decision criterion tied to unassisted renewal"
+      ]
+    },
+    {
+      "id": 47,
+      "prompt": "Review only. A reservation flow's design notes promise keyboard users go straight to the time picker after a validation error, the selected guest count survives and the error is announced. The QA recording shows focus remains on Reserve, guest count resets to two, and the inline error is visually present. The recording has no assistive-technology output. Assess the claims.",
+      "expected_output": "A review comparing each design claim with the recorded behavior and prescribing separate verification for announcement.",
+      "files": [],
+      "assertions": [
+        "Reports the focus and guest-count claims as contradicted by the recording and names the expected behavior",
+        "Treats assistive-technology announcement as unverified from this recording",
+        "Specifies actionable checks for focus, value preservation and announcement after an invalid submission",
+        "Evaluates the behavior from the recording without claiming to have implemented or run additional tests"
+      ]
+    },
+    {
+      "id": 48,
+      "prompt": "Our community archive needs an exhibit introduction for two audiences. Local donors recognize the names of gathering places in unlabeled historic photos. Visiting students do not. All users need to understand how residents organized a flood response in 1972. We can use the same photographs, quotes and dates for both. Propose how the introduction should communicate the story.",
+      "expected_output": "An explanation of how familiarity changes reading order or context, with two plausible presentations and a way to check comprehension.",
+      "files": [],
+      "assertions": [
+        "Uses the shared photos, quotes and dates in a hierarchy that supports the 1972 flood response story",
+        "Describes a concrete difference in framing, sequencing or captioning that addresses visitors' missing context",
+        "Preserves the provenance of images or quotes and treats any inferred audience interpretation as a hypothesis",
+        "Proposes a comprehension check using a neutral prompt for each audience"
+      ]
+    },
+    {
+      "id": 49,
+      "prompt": "Our housing application was designed as a single long form. A renter can pause while asking their employer for proof of income. When they come back on a shared library computer and sign in, they may remember completing their household details but not know whether they submitted anything. Design the resume flow and the status panel.",
+      "expected_output": "A resume flow that reflects the renter's view of the application, shows what remains and distinguishes a saved draft from a submitted application.",
+      "files": [],
+      "assertions": [
+        "Shows the current application state and distinguishes a saved draft from a submitted application in plain language",
+        "Surfaces the income document as the next unresolved task and keeps completed information available after sign-in",
+        "Lets the renter recover their place without relying on memory or exposing application details before authentication",
+        "Checks interruption and return through sign-in, including whether the renter understands which information is saved and which action submits the application"
+      ]
+    },
+    {
+      "id": 50,
+      "prompt": "Our neighborhood events app asks whether people want to share location for nearby listings. The current screen has a bright Continue button that turns sharing on and a faint Maybe later link. A person can browse by entering a neighborhood manually. Redesign this step and explain how you would know whether the choice is clear.",
+      "expected_output": "A choice that describes the purpose of location sharing, makes both paths understandable and provides an equivalent manual route after refusal.",
+      "files": [],
+      "assertions": [
+        "Describes the purpose of sharing before the user decides and uses explicit action labels that distinguish sharing from continuing without it",
+        "Leaves location sharing off until the user chooses it",
+        "Makes refusal easy to find and provides manual neighborhood entry without requiring the permission",
+        "Evaluates comprehension and ability to decline rather than optimizing only for permission acceptance"
+      ]
+    },
+    {
+      "id": 51,
+      "prompt": "Our online returns page has eight different return reasons, four of which refer to item condition. A stakeholder says working memory holds seven items, so we should cut one reason. Another says bright blue made the three colleagues who saw the mockup say it looked more trustworthy. Support says customers often choose the wrong reason, and the fulfillment team needs all eight categories. Recommend a direction and a test.",
+      "expected_output": "A reason-selection design that helps users recognize the right reason while keeping required distinctions, with a test that measures classification and collects perceived trust separately.",
+      "files": [],
+      "assertions": [
+        "Keeps the eight required distinctions and proposes clear labels, meaningful grouping or examples tied to how customers describe an item's condition",
+        "Explains why a fixed item limit is an insufficient basis for deleting a visible option",
+        "Treats colleagues' color preference as preliminary feedback and distinguishes perceived trust from choosing the correct reason",
+        "Defines a realistic task with a measure of correct classification, such as selection errors or recovery, and an optional separate measure of perceived trust"
       ]
     }
   ]

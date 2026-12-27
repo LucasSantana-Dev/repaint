@@ -1,9 +1,9 @@
-"""Refuse to dispatch a visual builder without the owner's anchor, once one is needed.
+"""Refuse to dispatch a visual builder without a recorded owner choice, once one is needed.
 
 usage: python3 check_brief.py <brief.md>   -> exit 0 releases, exit 1 blocks
 
 The brief needs these lines (values after the colon):
-  ANCHOR: <path(s) to what the owner picked on the recognition board, or "n/a" before the
+  ANCHOR: <path(s) to the owner-approved composition or recognition board selection, or "n/a" before the
     first rejection>
   ANCHOR_DATE: YYYY-MM-DD or YYYY-MM-DDTHH:MM, or "n/a" before the first rejection
   ANCHOR_QUOTE: <the owner's own words about the pick, or "n/a" before the first rejection>
@@ -14,7 +14,7 @@ The brief needs these lines (values after the colon):
 
 Below 2 consecutive rejections, ANCHOR / ANCHOR_DATE / ANCHOR_QUOTE may all read "n/a": a
 first build on a greenfield project, or one with no reachable owner, does not need a
-recognition-board anchor yet. From 2 consecutive rejections on, a real anchor dated strictly
+recorded owner choice yet. From 2 consecutive rejections on, a real anchor dated strictly
 after the last rejection is mandatory. When either date has no time of day, the comparison
 falls back to calendar dates only, and a same-day tie still blocks.
 """

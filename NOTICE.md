@@ -14,6 +14,18 @@ repaint is licensed Apache-2.0. The review-mode files (`references/review.md`, `
 | Emil Kowalski, skills, `break-ui` (github.com/emilkowalski/skills) | MIT | `82d613b20ae1ef6e8c1951232d8f8edabf784f95` | `references/stress.md`: map the values, worst-case fixtures at the data boundary, failure signatures |
 | Nutlope, hallmark (github.com/Nutlope/hallmark) | MIT | `04977e15f3dfd6ee4b74c887dac3eb52665d6c92` | `scripts/check-render.mjs`: which checks to run (gates 34, 38, 49a, 54, 67, 71). Own code, nothing copied |
 
+## Anti-slop reference sources
+
+The [anti-slop reference](references/anti-slop.md) adapts selected techniques from the pinned sources below. It uses original explanations and examples.
+
+| Source | Licence | Used for |
+| --- | --- | --- |
+| [Meng To, Audit AI Design Slop](https://github.com/MengTo/Skills/blob/e822e1e038c94172ed35ecf986c81249795bb7a8/agent-skills/ui/audit-ai-design-slop/SKILL.md) | MIT | Inspect redundant ornament, preserve purposeful design choices, and verify proof |
+| [Paul Bakaus, Impeccable critique rubric](https://github.com/pbakaus/impeccable/blob/6e7765487e0753ba4ac7fd9cd8af6b6086e7d78a/skill/reference/critique-rubric.md) | Apache-2.0 | Look for information a user must recall or retrieve across screens |
+| [Nutlope, Hallmark brand truth](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/references/brand-truth.md) | MIT | Verify the source of brand properties |
+| [Peter Yang, No AI Slop](https://github.com/petergyang/no-ai-slop/blob/000650b156983f5159695b441477f4e63b25dc85/skills/no-ai-slop/SKILL.md) | MIT | Test whether copy could belong to any product, preserve voice, and avoid invented detail |
+| [Hardik Pandya, Stop Slop](https://github.com/hardikpandya/stop-slop/blob/8da1f030185bdfe8471220585162991eaeb970e9/SKILL.md) | MIT | Remove copy that adds no useful information and replace vague claims with concrete language |
+
 ## Sources cited at principle level
 
 - Grant Evans (x.com/gwevans6), a list of interface rules for application screens, shared as text and an image; the post itself could not be retrieved to verify it, and its usage figures are the author's own. Re-expressed in this repo's words, with our adjustments, as the `product-app` screen rules in `SKILL.md`. No licence is recorded.
