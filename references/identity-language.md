@@ -10,8 +10,7 @@ identity" and nothing reads as AI output. Copy the method and the rules, never t
 
 ## 1. Find the identity source (Gate 1)
 
-The identity comes from four places, in this order. An industry anchor (Linear, Stripe)
-is never one of them; it governs structure and interaction quality only.
+Start with the product and community. References can help explain a specific design mechanism after you know what the surface should express.
 
 1. **The owner's diagnosis, quoted.** "A companhia se encontra perdida no que diz respeito
    a identidade visual, tendo como referencia só a logo e o azul." ("The company is lost on visual
@@ -21,18 +20,14 @@ is never one of them; it governs structure and interaction quality only.
    to: the file the site used as "the logo" was a sub-department's badge.
 3. **The medium.** If the product lives in a game or a platform with a visual grammar
    (pixel sprites, isometric rooms), that grammar is the craft layer.
-4. **A theme from that world plus one genre reference for form.** Space, astronomy and ETs
+4. **A theme from that world.** A genre reference can inform a compositional choice. Space, astronomy and ETs
    already lived in the community's intros; Soviet space-race posters gave the form (rays,
-   banners, rockets, stamps). Write the exclusions before the first board: form only, no
+   banners, rockets, stamps). The project set these exclusions before approval: no
    political symbols, no off-palette color.
 
-No artifacts and no culture (a fresh SaaS)? Derive the theme from the product's domain and
-its users' craft, state it in one line, and ask the owner one question before building.
-Never fall back to a trend (glass, bento, neon, warm paper) as the identity.
+When brand material is sparse, derive a candidate idea from the domain, real content, and users' work. Show the intended reading through one or more compositions. Record assumptions if the owner delegates the choice or cannot review.
 
-**Signature family.** The identity must produce at least: a hero family with one variant per
-page (three approved posters became Home, Classes, Ranking), crafted ornament assets from
-the medium, and color exceptions that carry meaning. Record all three in `DESIGN.md`.
+**Expression across pages.** Identify useful recurring choices such as a hierarchy, type rhythm, image treatment, or grouping pattern. In the example above, three approved poster compositions became Home, Classes and Ranking. Record the choices applicable to other pages in `DESIGN.md`.
 
 ## 2. Color: narrow palette, scarce exceptions with meaning
 
@@ -93,7 +88,7 @@ the medium, and color exceptions that carry meaning. Record all three in `DESIGN
 
 | Check | Defect it caught | How |
 |---|---|---|
-| Logo-swap test | (the core identity test) | Swap the logo for a competitor's. If no color, type, copy or image clashes, the identity is borrowed: back to Gate 1 |
+| Product specificity | The landing page depended on the logo to communicate where it belonged | Cover the logo and check whether content, composition or artwork carries the intended meaning. Use the test on identity-led surfaces. |
 | Webfonts loaded in previews | A local preview without the font `<link>` measured system fonts, narrower; a name "fit" locally and overflowed live | Copy every `<link>` from the page head into any preview |
 | No horizontal scroll with a classic scrollbar | Roots with fixed `width:1440px` scrolled 15 px once a vertical scrollbar appeared | Render inside an iframe of `width - 15` px; fail if `scrollWidth > clientWidth`. Root is `width:100%` + `overflow-x:clip` |
 | Static state | Pages that only made sense in motion | Swap `(prefers-reduced-motion:no-preference)` for `not all` in the preview CSS, screenshot |
