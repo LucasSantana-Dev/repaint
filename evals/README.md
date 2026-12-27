@@ -17,45 +17,65 @@ and observed task performance.
 Cases 52 and 53 check shared tokens across surfaces and semantic dark-theme
 overrides.
 
+## Baseline
+
+[baseline.json](baseline.json) records three with-skill runs on `263ffd3`,
+each covering 52 cases and 288 assertions. The runs passed 214, 218, and 214
+assertions, for a mean pass rate of **74.77%**. The observed range of
+**1.39 percentage points** gives a regression floor of **73.38%**. The file
+contains the assertion counts used in the comparison and the median
+passed/total for each case.
+
+The runs used Claude Code 2.1.357 through the Claude Max subscription,
+with `claude-sonnet-5-6` as target, `claude-haiku-5-5` as judge, and
+`agent-skills-eval@0.1.1` as the harness. Reproduce with those settings.
+
 ## Run
 
-The current runner uses the Claude CLI subscription and
-`agent-skills-eval@0.1.1`. Install and sign into the Claude CLI. Export
-`EVAL_SDK` to the absolute path of `dist/index.js` from that package
-version. Each invocation runs the with-skill condition once with four cases
-in parallel. Use an empty workspace for each three-run sample.
+Sign into the Claude CLI. Export `EVAL_SDK` to the absolute path of
+`dist/index.js` from an existing `agent-skills-eval@0.1.1` installation.
+If it came from `npx`, locate it in the npm cache and verify the package
+version before choosing a path.
 
-From the root of the candidate repository, set `REPAINT_EVAL_ROOT` to an
-existing directory for disposable snapshots and outputs, then run:
+```bash
+find "$(npm config get cache)/_npx" \
+  -path '*/node_modules/agent-skills-eval/dist/index.js' -print
+export EVAL_SDK=/absolute/path/to/agent-skills-eval/dist/index.js
+node -p 'require(process.argv[1]).version' "${EVAL_SDK%/dist/index.js}/package.json"
+```
+
+Each invocation runs one with-skill iteration with four cases in parallel.
+Use a new workspace when starting a three-run sample.
+
+Run the following from the root of the candidate repository. Set
+`REPAINT_EVAL_ROOT` to an existing directory for snapshots and outputs.
 
 ```bash
 eval_root=$(mktemp -d "${REPAINT_EVAL_ROOT:?Set REPAINT_EVAL_ROOT}/repaint.XXXXXX")
-base_commit=$(git rev-parse 263ffd3)
 candidate_commit=$(git rev-parse HEAD)
-mkdir -p "$eval_root/base/repaint" "$eval_root/candidate/repaint"
-git archive "$base_commit" | tar -x -C "$eval_root/base/repaint"
+mkdir -p "$eval_root/candidate/repaint"
 git archive "$candidate_commit" | tar -x -C "$eval_root/candidate/repaint"
-
-for run in 1 2 3; do
-  node evals/run-claude.mjs "$eval_root/base/repaint" "$eval_root/base-runs" || exit
-done
-python3 evals/summarize.py \
-  --suite "$eval_root/base/repaint/evals/evals.json" --commit "$base_commit" \
-  "$eval_root/base-runs"/iteration-{1,2,3} > "$eval_root/baseline.json" || exit
 
 for run in 1 2 3; do
   node evals/run-claude.mjs "$eval_root/candidate/repaint" "$eval_root/candidate-runs" || exit
 done
 python3 evals/summarize.py \
   --suite "$eval_root/candidate/repaint/evals/evals.json" --commit "$candidate_commit" \
-  --baseline "$eval_root/baseline.json" \
+  --baseline evals/baseline.json \
   "$eval_root/candidate-runs"/iteration-{1,2,3} > "$eval_root/candidate.json"
 ```
 
-Replace the tracked [baseline.json](baseline.json) with the measured baseline
-after all three base runs complete and the summary succeeds. Use the recorded
-Git revision, harness settings and exact target and judge model IDs for
-reproduction. Keep generated responses and logs in the run workspace.
+After an interrupted run, invoke the runner again against the same snapshot
+and workspace until three complete directories exist. Pass exactly those
+three `iteration-N` directories to the summarizer. Each must contain both
+`provider.json` and `benchmark.json`. For example, if the second attempt
+failed and the fourth completed, use `iteration-{1,3,4}` in the command.
+Keep generated responses and logs in the run workspace.
+
+To reproduce the baseline, archive `263ffd3` into a separate directory
+named `repaint`. Run it three times in a fresh workspace and invoke
+`summarize.py` with that snapshot's suite and full commit SHA, omitting
+`--baseline`.
 
 ## Interpret results
 
@@ -64,8 +84,9 @@ count. The baseline stores the mean of those three rates and their observed
 range in percentage points (`noise_band_pp`). Use this empirical range as a
 tolerance for run-to-run variation. It comes from three observations.
 
-Compare the candidate mean for the same 52 cases to the baseline mean.
-A drop larger than `noise_band_pp` fails the aggregate regression check.
+Subtract the baseline mean from the candidate mean for the same 52 cases
+to get `delta_pp`. A delta below `-noise_band_pp` fails the aggregate
+regression check. Compare the unrounded values at the threshold.
 The summary also reports each case's median passed/total and lists cases
 whose median declined. Inspect those cases and their evidence. New cases
 pass when the median passed equals total for each new case, which requires
