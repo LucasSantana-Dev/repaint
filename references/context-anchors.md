@@ -400,7 +400,13 @@ When `components.json` exists, inspect `tailwind.css`, `tailwind.cssVariables` a
 }
 ```
 
-Keep the remaining theme bindings, including `--muted`, `--accent` and `--destructive`. With Tailwind v4 `@theme inline` and `var(--background)` consumption, supply full CSS colors such as the project's `oklch(...)` values. With `hsl(var(--background))` consumption, keep the token values as HSL channels. If CSS variables are disabled, reuse the configured dark utilities. Verify `bg-background text-foreground`, `bg-card text-card-foreground` and `bg-primary text-primary-foreground` in both themes. Confirm surface B uses surface A's shared stylesheet, spacing, radius and type tokens.
+Keep the remaining theme bindings, including `--muted`, `--accent` and `--destructive`. With Tailwind v4 `@theme inline` and `var(--background)` consumption, supply full CSS colors such as the project's `oklch(...)` values. With `hsl(var(--background))` consumption, keep the token values as HSL channels. If CSS variables are disabled, reuse the configured dark utilities. Verify `bg-background text-foreground`, `bg-card text-card-foreground` and `bg-primary text-primary-foreground` in both themes.
+
+### Transfer tokens between surfaces
+
+In the handoff, name surface A, the source file and token names, and the consumers on surface B. Reuse A's bindings. If `DESIGN.md` gives values without CSS names, declare those exact values in one shared token file and show the declarations A and B consume. Map them to existing names where available. Resolve each `var()` from the stylesheet loaded by B and confirm its computed value in both themes. Apply the same check to spacing, radius and type.
+
+A's `app/globals.css` might define `--ds-surface-raised` as a full CSS color for each theme. On B, `bg-card` resolves to `--card` and then to `--ds-surface-raised` in dark mode. In light mode, it resolves to the existing `:root` binding. Confirm both computed backgrounds match A.
 
 ---
 
