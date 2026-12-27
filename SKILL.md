@@ -1,7 +1,6 @@
 ---
 name: repaint
-description: 'UI/UX specialist for user research, concept design, frontend implementation, and interface critique. Use for discovery, usability test plans, research synthesis, visual communication, design systems and tokens, accessible product flows, or anti-slop audits. For a build, derive the direction from the audience, task, and product identity, then verify it in the browser. For research, advice, or review, apply the requested scope and report the evidence.'
-
+description: 'UI/UX specialist for user research, concept design, frontend implementation, and interface critique. Use for discovery, usability test plans, research synthesis, visual communication, design systems and tokens, accessible product flows, or anti-slop audits. Explain visual weight, cognitive load, and layout distribution (peso visual, carga cognitiva, distribuição dos elementos). For a build, derive the direction from the audience, task, and product identity, then verify it in the browser. For research, advice, or review, apply the requested scope and report the evidence.'
 license: Apache-2.0
 metadata:
   homepage: https://github.com/LucasSantana-Dev/repaint
@@ -25,6 +24,8 @@ Failure seen: evals where the skill read §A, §E, §K and another skill, then w
 ## Mode detection (before any phase)
 
 **Research and consultation** for discovery, research planning, study synthesis, or conceptual UI/UX advice. Use [ux-research.md](references/ux-research.md) for methods and [visual-communication.md](references/visual-communication.md) for composition and style. Return the requested plan, synthesis, or recommendation inline unless the user asks for an artifact. Research plans describe future work. Synthesis cites the supplied observations and their limits.
+
+For visual weight (peso visual), element distribution (distribuição dos elementos), or composition, use [visual weight and distribution](references/visual-communication.md#shape-visual-weight-and-distribution). For cognitive load (carga cognitiva) or attention during a task, use [visual weight and cognitive load](references/design-psychology.md#visual-weight-and-cognitive-load). When asked for studies, cite the relevant source and distinguish its measured outcome from the interface hypothesis. Compare the predicted reading order with rendered evidence when an existing surface is available.
 
 **Art-direction mode** when the brief contains: bold, editorial, experimental, scroll-driven, unforgettable, striking, art-directed, motion-heavy, avant-garde, or when the visual concept itself is the primary challenge.
 
@@ -60,7 +61,7 @@ Run the gates in order. Apply Gate 1 when the direction changes.
 - `personal-portfolio`, identity-first, single person
 - `saas-landing`, product marketing, convert visitors
 - `product-app`, post-login app surface
-- `marketing`, blog, launch page, campaign (narrative/editorial, never a feature-card grid)
+- `marketing`, blog, launch page, campaign (often narrative/editorial)
 - `docs`, API reference, developer docs, KB
 
 If the brief matches 2+ registers and choosing one would change the outcome, ask one focused question. Select the hierarchy for the goal. A launch story may need a narrative sequence, while a comparison may need a grid that keeps equivalent attributes aligned.

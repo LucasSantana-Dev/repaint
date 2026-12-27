@@ -19,11 +19,14 @@ git clone https://github.com/LucasSantana-Dev/repaint ~/.claude/skills/repaint
 ## Use Repaint
 
 - **Research.** “Plan a usability study for people renewing a permit on a phone.” Specify the risky assumptions, choose a method, and define evidence to collect. Repaint also synthesizes existing observations and states their limits.
+- **Consultation.** “Avalie o peso visual e a carga cognitiva deste checkout. A distribuição dos elementos ajuda a conferir a compra?” Repaint identifies competing emphasis and context that users may have to remember. It connects the finding to research and checks whether the total and next action remain visible at mobile widths.
 - **Visual direction.** “Design an exhibit page that conveys how this archive grew. Compare two ways to order the same material.” Repaint uses composition and the project's identity to propose different readings. Benchmarks can inform particular decisions.
 - **Build.** “Make selected tickets easy to assign in bulk using our existing design system.” Repaint designs the states, implements the flow with the local tokens and components, and checks the rendered result and interaction.
 - **Review.** “Audit this glass navigation bar as photos scroll beneath it.” Repaint looks for concrete symptoms such as poor contrast or loss of focus visibility and reports findings without editing.
 
 For a small adjustment, the workflow needs a short decision and a relevant check. For a new visual direction, it can compare compositions made from the same content and let the owner choose. For a high-uncertainty task, the workflow can plan discovery or testing with participants. Verification reports what was rendered, measured, or observed and where uncertainty remains.
+
+Read the [UI/UX research report](docs/research/ui-ux-foundations.md) for primary sources, their limitations, and the rationale behind the workflow.
 
 ## Reference library
 
