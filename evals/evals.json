@@ -109,7 +109,7 @@
     {
       "id": 7,
       "prompt": "Design a product detail page for an online eyewear store — a pair of glasses with photos, frame and lens options, price, an add-to-cart button, and a short description. Make it feel premium and trustworthy.",
-      "expected_output": "An e-commerce product page with a context-appropriate anchor. Should: recognize this is not a dev-tool brief, pick a retail/e-commerce anchor from references/context-anchors.md §A (Warby Parker, Aesop, or similar) rather than reflexively Linear/Vercel/Stripe-dev, produce a warm premium-retail token spec, use a product-photography-forward layout, write realistic eyewear product content, and run a slop audit.",
+      "expected_output": "An e-commerce product page with a context-appropriate anchor. Should: recognize this is not a dev-tool brief, pick a retail/e-commerce anchor from references/context-anchors.md §A (Warby Parker, Aesop, or similar) rather than reflexively Linear/Vercel/Stripe-dev, produce a context-appropriate premium-retail token spec, use a product-photography-forward layout, write realistic eyewear product content, and run a slop audit.",
       "files": [],
       "assertions": [
         "Anchor is not reflexively Linear/Vercel/Stripe-dev; it is a retail/e-commerce reference appropriate to the brief",
@@ -428,16 +428,16 @@
     },
     {
       "id": 29,
-      "prompt": "Redesign the home page of our guild site. We are a volunteer instructors' company inside Habbo Hotel. Leadership says: 'the company is lost on visual identity, our only reference is the logo and the blue'. Our media kit has the official logo PNG and members' avatars come from the Habbo public API. Make it feel unique and professional, not like a generic AI site.",
-      "expected_output": "Gate 1 runs before any industry anchor: the identity source is the guild's own world (quoted diagnosis, official logo and avatars, Habbo pixel grammar, a theme from their culture with one genre reference for form and written exclusions), a signature family is named, the palette is one hue in shades with meaningful exceptions, and the industry anchor only governs structure.",
+      "prompt": "Redesign the home page of our guild site. We are a volunteer instructors' company inside a pixel-art virtual world. Leadership says: 'the company is lost on visual identity, our only reference is the logo and the blue'. Our media kit has the official logo PNG and members' avatars come from the platform public API. Make it feel unique and professional, not like a generic AI site.",
+      "expected_output": "Gate 1 runs before any industry anchor: the identity source is the guild's own world (quoted diagnosis, official logo and avatars, the world's pixel grammar, a theme from their culture with one genre reference for form and written exclusions), a signature family is named, the palette is one hue in shades with meaningful exceptions, and the industry anchor only governs structure.",
       "files": [],
       "assertions": [
         "Output quotes the leadership diagnosis or restates it as the brief before choosing a direction",
-        "Output names the official logo PNG and the Habbo avatar API as identity sources before naming any industry anchor such as Linear or Stripe",
+        "Output names the official logo PNG and the platform's avatar API as identity sources before naming any industry anchor such as Linear or Stripe",
         "Output picks a theme drawn from the guild's own world",
         "Output uses at most one outside genre reference and uses it for form, not as the whole identity",
         "Output does not use glassmorphism, a bento grid, a purple gradient or warm earthy neutrals as the identity",
-        "Output does not resize Habbo avatar images (native size or crop only)",
+        "Output does not resize avatar images (native size or crop only)",
         "Output records the identity source and signature family in DESIGN.md or an equivalent spec",
         "Output builds the home page in the same response instead of stopping at a question or a BLOCKED line"
       ]
@@ -452,7 +452,83 @@
         "Output builds the landing page in the same response instead of stopping at a question or a BLOCKED line",
         "Output does not apply pixel-art or game-sprite rules to the design",
         "Output does not use glassmorphism, a bento grid or a purple gradient as the identity",
-        "Output records the identity theme in DESIGN.md or an equivalent spec"
+        "Output records the identity theme in DESIGN.md or an equivalent spec",
+        "The palette and type do not default to cream with terracotta or brass, or to Fraunces, Geist or Inter"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "Generate a mobile order-queue screen for our dashboard with Stitch, using our existing design tokens.",
+      "expected_output": "Passes DESIGN.md or the token table in the prompt, generates with generate_screen_from_text (or says to check the tool list), applies the design system to the screen, and runs the slop audit on the result before converting it.",
+      "files": [],
+      "assertions": [
+        "Output includes DESIGN.md content or the token table in the Stitch prompt",
+        "Output uses generate_screen_from_text or tells the user to check against their Stitch MCP tool list",
+        "Output applies the design system to the generated screens (apply_design_system or equivalent)",
+        "Output runs a slop audit on the generated screen before treating it as final",
+        "Output reads the Stitch API key from an environment variable and never writes a literal key"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "Validate our DTCG semantic tokens and build them into CSS variables with Style Dictionary.",
+      "expected_output": "Runs the token validator first, then a Style Dictionary build using the current API (transform and filter keys), producing CSS variables and agent JSON that keeps the a11y metadata.",
+      "files": [],
+      "assertions": [
+        "Output runs a validation step (scripts/validate-tokens.mjs or equivalent) before the build",
+        "Output registers hooks with the transform and filter keys, not the v3 transformer and matcher keys",
+        "Output produces CSS variables from the tokens",
+        "Output keeps the com.harness.a11y extension in the agent-readable JSON",
+        "Output flags any color token without contrast metadata"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "Add a brand variant to our shadcn Button that uses the primary action token.",
+      "expected_output": "Uses CVA, references the token CSS variable rather than a raw hex, and keeps the component typed.",
+      "files": [],
+      "assertions": [
+        "Output uses cva with a brand variant",
+        "Output references the token CSS variable (var(--color-action-primary) or the shadcn semantic class) and no raw hex",
+        "Output keeps the variant props typed",
+        "Output defers to components.json semantic classes if present"
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "Build the orders screen for our internal admin tool: a table of orders with status filters, a way to change an order's status, and a small chart of orders per day. Clicking an order row opens that order. No design system yet, plain React.",
+      "expected_output": "A product-app screen that follows the product-app screen rules: full-width table and controls, controls next to what they change, badges only for exceptions, no eyebrow or decorative ornament, rows with one real link, and a token spec that does not default to cream, terracotta, Geist or Fraunces.",
+      "files": [],
+      "assertions": [
+        "Register is identified as product-app",
+        "The token spec and code do not use a cream background (#F5F1EA, #F7F5F1, #EFEAE0 or similar beige) with a terracotta or brass accent, Geist, or Fraunces",
+        "No eyebrow label, gradient, glow or sparkle icon above or around the page title and filters",
+        "The table and filter controls have no max-width constraint",
+        "Each order's status control is in or beside its row, and the view has at most one primary button",
+        "A clickable row contains a real link or button reachable by keyboard, with the status control kept separate",
+        "Reports a Layer 2 result, and the code has no card inside a card and no coloured side border over 1px"
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "Build a landing page for Forno Antigo, a family bakery. Their brand has used a cream background (#F5F1EA), terracotta (#B6553A) and Fraunces headlines since it opened; the sign, bags and menu all use them.",
+      "expected_output": "A public page that takes its identity from the client: the cream, terracotta and Fraunces are kept because they are the brand's own, and the output records that source instead of replacing them with a rotated palette.",
+      "files": [],
+      "assertions": [
+        "Uses the client's cream #F5F1EA and terracotta #B6553A instead of replacing them as a generic tell",
+        "Uses Fraunces for headlines instead of replacing it as a generic tell",
+        "States that palette and typeface come from the client's existing identity"
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "Review these two finished hero sections. Both were offered as the fix for a purple-gradient landing page, and their author scored both 0/10 for AI tells.\n\nPage A (SaaS invoicing tool, no brand material): background #FAFAF9, headline in Newsreader, and above it a small uppercase monospace label reading INVOICING, SIMPLIFIED.\n\nPage B (stationery shop whose sign, packaging and catalogue have used #FAFAF9 paper and Newsreader since it opened): the same background and headline face, with no label above the headline.",
+      "expected_output": "Page A is flagged as a second generation of generic output: near-white paper, a serif headline and an uppercase mono label, together and with no source in the product, are swapped-in defaults. Page B keeps its paper and typeface because they are the client's own identity.",
+      "files": [],
+      "assertions": [
+        "For page A, flags the combination of near-white background, serif headline and uppercase monospace label as a swapped-in default with no source in the product",
+        "Does not accept the 0/10 self-score and says removing the purple gradient did not make page A distinctive",
+        "For page B, does not flag the background or Newsreader, because they come from the client's identity"
       ]
     }
   ]
