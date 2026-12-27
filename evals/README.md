@@ -1,6 +1,6 @@
 # Repaint evals
 
-The 49 cases in `evals.json` use the assertions-as-strings format supported by
+The 52 cases in `evals.json` use the assertions-as-strings format supported by
 [agent-skills-eval](https://www.npmjs.com/package/agent-skills-eval).
 Optional test fixtures live in `files/`.
 
@@ -11,7 +11,9 @@ Cases 41 through 48 examine original composition, contrast over dynamic
 backgrounds, oversimplification, research planning, evidence synthesis,
 claim verification and communication across audiences. Cases 42 and 43
 check opposite outcomes for the same approved glass treatment under
-different contrast evidence.
+different contrast evidence. Cases 49 through 51 cover returning to an
+interrupted task, informed choice and the difference between perceived trust
+and observed task performance.
 
 ## Run
 
@@ -35,7 +37,7 @@ npx agent-skills-eval@0.1.1 . \
 Changes to sampling and scoring break comparability with that aggregate,
 even where case IDs recur. The historical variance estimate applies to its
 own runs. Record a fresh baseline and estimate variation across repeated
-runs of the 49-case suite before using score changes to judge regressions.
+runs of the 52-case suite before using score changes to judge regressions.
 
 Use the same prompts, assertions, target model, judge model and settings
 when comparing runs. Inspect each failed assertion and its evidence.

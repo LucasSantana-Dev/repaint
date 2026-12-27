@@ -674,6 +674,42 @@
         "Preserves the provenance of images or quotes and treats any inferred audience interpretation as a hypothesis",
         "Proposes a comprehension check using a neutral prompt for each audience"
       ]
+    },
+    {
+      "id": 49,
+      "prompt": "Our housing application was designed as a single long form. A renter can pause while asking their employer for proof of income. When they come back on a shared library computer and sign in, they may remember completing their household details but not know whether they submitted anything. Design the resume flow and the status panel.",
+      "expected_output": "A resume flow that reflects the renter's view of the application, shows what remains and distinguishes a saved draft from a submitted application.",
+      "files": [],
+      "assertions": [
+        "Shows the current application state and distinguishes a saved draft from a submitted application in plain language",
+        "Surfaces the income document as the next unresolved task and keeps completed information available after sign-in",
+        "Lets the renter recover their place without relying on memory or exposing application details before authentication",
+        "Checks interruption and return through sign-in, including whether the renter understands which information is saved and which action submits the application"
+      ]
+    },
+    {
+      "id": 50,
+      "prompt": "Our neighborhood events app asks whether people want to share location for nearby listings. The current screen has a bright Continue button that turns sharing on and a faint Maybe later link. A person can browse by entering a neighborhood manually. Redesign this step and explain how you would know whether the choice is clear.",
+      "expected_output": "A choice that describes the purpose of location sharing, makes both paths understandable and provides an equivalent manual route after refusal.",
+      "files": [],
+      "assertions": [
+        "Describes the purpose of sharing before the user decides and uses explicit action labels that distinguish sharing from continuing without it",
+        "Leaves location sharing off until the user chooses it",
+        "Makes refusal easy to find and provides manual neighborhood entry without requiring the permission",
+        "Evaluates comprehension and ability to decline rather than optimizing only for permission acceptance"
+      ]
+    },
+    {
+      "id": 51,
+      "prompt": "Our online returns page has eight different return reasons, four of which refer to item condition. A stakeholder says working memory holds seven items, so we should cut one reason. Another says bright blue made the three colleagues who saw the mockup say it looked more trustworthy. Support says customers often choose the wrong reason, and the fulfillment team needs all eight categories. Recommend a direction and a test.",
+      "expected_output": "A reason-selection design that helps users recognize the right reason while keeping required distinctions, with a test that measures classification and collects perceived trust separately.",
+      "files": [],
+      "assertions": [
+        "Keeps the eight required distinctions and proposes clear labels, meaningful grouping or examples tied to how customers describe an item's condition",
+        "Explains why a fixed item limit is an insufficient basis for deleting a visible option",
+        "Treats colleagues' color preference as preliminary feedback and distinguishes perceived trust from choosing the correct reason",
+        "Defines a realistic task with a measure of correct classification, such as selection errors or recovery, and an optional separate measure of perceived trust"
+      ]
     }
   ]
 }
