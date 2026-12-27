@@ -1,6 +1,6 @@
 # repaint evals
 
-37 evals in `evals.json` (canonical `assertions`-as-plain-strings format; fixtures in `files/`), runnable by [`agent-skills-eval`](https://www.npmjs.com/package/agent-skills-eval). They check that changes to the skill don't regress the six places a capable model gets frontend wrong unaided.
+41 evals in `evals.json` (canonical `assertions`-as-plain-strings format; fixtures in `files/`), runnable by [`agent-skills-eval`](https://www.npmjs.com/package/agent-skills-eval). They check that changes to the skill don't regress the six places a capable model gets frontend wrong unaided.
 
 ## Run
 
@@ -19,7 +19,7 @@ npx agent-skills-eval@0.1.1 . \
 
 ## The delta-gate (how to read a run)
 
-The reference run in `baseline.json` used an earlier 25-eval suite (mean **88.4%**, noise band **4.0pp**, on 2026-06-23 over 3 runs). Establish a fresh baseline before comparing aggregate scores for the 37-eval suite. Treat the evals as a **regression gate on the delta**, not a certificate of absolute quality. Six rules:
+The reference run in `baseline.json` used an earlier 25-eval suite (mean **88.4%**, noise band **4.0pp**, on 2026-06-23 over 3 runs). Establish a fresh baseline before comparing aggregate scores for the 41-eval suite. Treat the evals as a **regression gate on the delta**, not a certificate of absolute quality. Six rules:
 
 1. **Advisory, not hard-blocking.** The pipeline is doubly stochastic, the model *generates* and an LLM *judges*. A hard CI fail would flap. A run that drops within the noise band is noise, not a regression.
 2. **Gate on the delta, not the absolute.** Never claim "88% = good." Claim "−X pp vs baseline = something broke." The absolute number is judge-optimistic by construction (auto-scored, no hand-labeled holdout).

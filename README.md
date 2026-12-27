@@ -4,7 +4,7 @@
 
 Build production-grade frontend UI that doesn't read as "AI-made". It is a **self-contained** skill for agentic coding tools (Claude Code, and any agent that supports [`npx skills`](https://github.com/vercel-labs/skills)).
 
-It depends on **no other skills and no agents**. Everything ships in this repo: the pipeline (`SKILL.md`), a curated reference library (`references/`), scripts for layout, tokens, and the owner-anchor workflow (`scripts/`), and 37 evals (`evals/`).
+It depends on **no other skills and no agents**. Everything ships in this repo: the pipeline (`SKILL.md`), a curated reference library (`references/`), scripts for layout, tokens, and the owner-anchor workflow (`scripts/`), and 41 evals (`evals/`).
 
 ## Install
 
@@ -41,10 +41,12 @@ Review mode gives a read-only verdict on an existing page, file, diff, or PR. As
 
 - **`SKILL.md`**: the 5-phase pipeline (research → gates/tokens → scaffold → build → slop-audit + experience-audit + a11y/SEO audit + browser-verify loop), with eight Phase-1 gates including Gate 1 (identity source, from the client's own world), Gate 4 (component anatomy + interaction affordances), Gate 5 (experience contract), and Gate 6 (accessibility & SEO).
 - **`references/context-anchors.md`**: named anchors + tokens + per-context slop tells (e-commerce, fintech, healthcare, editorial, mobile, b2b dashboards, auth, AI-chat, command palette); 8 named art-direction directions; 2026 token defaults; an extended slop catalog; type-by-role; **§F interaction & experience patterns** (+ the experience anti-pattern catalog and latency thresholds); **§G microcopy by interaction type**; **§H accessibility & SEO** (the shared semantic foundation, a11y checklist, register-gated SEO checklist, JSON-LD by context, verify tooling); **§I design systems & cross-cutting patterns** (Material 3, Apple HIG, Carbon, Polaris, Fluent, Ant, Lightning, Spectrum, Primer, Atlassian, Base Web, Radix, shadcn, Mantine; multi-tier tokens/DTCG, density, dark-first, motion tokens, two-part elevation, container queries); **§J psychology of interface design** (Gestalt, Hick, Fitts, Miller, Jakob, Tesler, peak-end, Zeigarnik, ethical persuasion) + dark-pattern bans.
-- **`evals/evals.json`** contains 37 cases covering all five registers, plus checks for interaction, accessibility, SEO, identity, review mode, and token workflows. Fixtures live in `evals/files/` and the cases run with `agent-skills-eval`.
+- **`evals/evals.json`** contains 41 cases covering all five registers, plus checks for interaction, accessibility, SEO, identity, review mode, and token workflows. Fixtures live in `evals/files/` and the cases run with `agent-skills-eval`.
 - **`references/identity-language.md`**: Gate 1, identity from the client's own world (owner's diagnosis, official artifacts, the medium's grammar, a theme plus one genre reference for form), the signature family, the rejection-to-rule loop and identity checks for browser verification. The industry anchor governs structure only.
 - **`references/web-interface-guidelines.md`**: pinned snapshot of Vercel's Web Interface Guidelines (MIT) for the Phase 4 guidelines lint.
-- **Review references** cover review scope, visual polish, and motion. Source credits are in [NOTICE.md](NOTICE.md).
+- The [anti-slop guide](references/anti-slop.md) covers evidence for claims, specific UI copy, and visual cleanup that preserves the chosen direction. Source credits are in [NOTICE.md](NOTICE.md).
+- The [design systems guide](references/design-systems.md) points to official patterns by task and shows how to apply them with the project's existing components and tokens.
+- **Review references** cover review scope, visual polish, and motion.
 - **Build references** cover DTCG tokens, Style Dictionary, Stitch, starter layouts, and browser checks with extreme data.
 - **`scripts/`** includes the layout checker, DTCG token validator, owner-anchor stop-rule checker, chroma-key cutout (requires Pillow), and an image-model example.
 

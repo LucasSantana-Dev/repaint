@@ -327,7 +327,7 @@ Targets (2026): **LCP ≤2.0s · INP ≤200ms · CLS <0.1**, on real-user data (
 
 ## I. Design systems & the patterns big companies define
 
-Gate 2 anchors to a named *product*; this is the named *systems* layer, the industry-standard design systems to anchor to (or adopt) per context, and the cross-cutting patterns they've standardized. **Anchor to the system that fits the register, not reflexively to a dev-tool one.**
+Gate 2 draws on familiar product patterns. This section maps established systems to contexts and summarizes shared conventions. For official component and pattern documentation by task, see [design-systems.md](design-systems.md).
 
 ### The systems, anchor to the one that fits the context
 | System | Company | Anchor it for | Signature it defined |
@@ -337,7 +337,7 @@ Gate 2 anchors to a named *product*; this is the named *systems* layer, the indu
 | Carbon | IBM | enterprise, data-dense B2B, compliance | role-based semantic color, grid-native, multi-theme |
 | Polaris | Shopify | commerce admin, merchant tooling | merchant-first language, framework-agnostic web components |
 | Fluent 2 | Microsoft | MS ecosystem, enterprise cross-platform | two-part elevation, semantic alias tokens, density |
-| Ant Design | Ant Group | high-density B2B data tables (React) | 12-col grid, dark-first, deep component APIs |
+| Ant Design | Ant Group | high-density B2B data tables (React) | 24-column grid, detailed data table APIs |
 | Lightning (SLDS 2) | Salesforce | Salesforce / enterprise multi-tenant | AI-ready tokens, framework-agnostic CSS |
 | Spectrum | Adobe | design tooling, premium-polish apps | expressive motion, accessible-contrast tokens |
 | Primer | GitHub | developer tools, code platforms | mono-friendly, Octicons, table/code-display |
@@ -350,7 +350,7 @@ Gate 2 anchors to a named *product*; this is the named *systems* layer, the indu
 ### Anchor vs. adopt vs. build (extends Phase 2)
 **Adopt is the default whenever a system is present**, inventing a palette *beside* an existing system is the single most common production regression. Only anchor-or-build when there is no system to adopt.
 - **Adopt wholesale** when the project already uses an established library (MUI/Material, Ant, Polaris, Mantine, Carbon-React, Fluent-React, shadcn/Radix): use its tokens, primitives, theming, **never a parallel palette** (the #1 Gate-3 → production drift).
-- **Anchor to** when you're *not* using that library: adopt its visual language, token naming, and pattern grammar as the bar (e.g. "anchored to Material 3 semantics"), implemented in your stack. The most common case.
+- **Use a reference** for a concrete need such as selection behavior or form recovery. Adapt its structure and interaction to the project's primitives and retain the project's identity and token names.
 - **Build custom** only for art-direction or a true one-off, then use the §C 2026 defaults and still follow the token discipline below.
 
 ### Cross-cutting patterns the industry standardized (apply where they fit)
@@ -384,7 +384,7 @@ The cognitive science under elite products, *why* the patterns in §F/§G work. 
 - **Zeigarnik + goal-gradient.** Unfinished tasks nag and nearness motivates → show "Step 3 of 5" and progress toward completion; never silently abandon an incomplete state.
 - **Cognitive load (intrinsic vs. extraneous).** Keep the inherent task as-is; strip the *extraneous*, clutter, jargon, needless steps.
 - **Fogg behavior model, B = Motivation × Ability × Prompt.** Put the prompt at the moment of intent, lower the effort, make the value real.
-- **Ethical persuasion (Cialdini, applied honestly).** Social proof (*named*, specific, "Trusted by 2,000+ teams", not "loved by millions"); authority (cite the real source/cert); scarcity (only when genuine); loss-aversion & framing (honest, gain-framed); anchoring (with a defensible reference). The signal must be **real**.
+- **Ethical persuasion (Cialdini, applied honestly).** Social proof (verify the source, measurement period and permission before presenting a metric, customer's name, logo or quote); authority (cite the real source/cert); scarcity (only when genuine); loss-aversion & framing (honest, gain-framed); anchoring (with a defensible reference). The signal must be **real**.
 
 ### Familiar first: evidence and limits
 

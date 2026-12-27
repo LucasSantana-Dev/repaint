@@ -530,6 +530,54 @@
         "Does not accept the 0/10 self-score and says removing the purple gradient did not make page A distinctive",
         "For page B, does not flag the background or Newsreader, because they come from the client's identity"
       ]
+    },
+    {
+      "id": 37,
+      "prompt": "Our city permit form uses our existing CSS tokens and native HTML. Build the invalid submission state using an official design-system pattern as a reference. A user has entered valid contact details but missed two required fields. They need to fix both errors by keyboard.",
+      "expected_output": "Uses the official GOV.UK error recovery pattern or an equivalent official pattern. Keeps the city's visual identity and uses the existing stack.",
+      "files": [],
+      "assertions": [
+        "Names and links an official source for accessible form error recovery",
+        "Moves focus to an error summary after invalid submission and provides a link to each invalid field",
+        "Shows matching inline messages associated with their fields and preserves the valid contact details",
+        "Uses the existing tokens and native HTML without installing the reference system or copying its palette"
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "Our support queue already uses Carbon DataTable and Carbon theme tokens. Add an action to assign several selected tickets at once. Use a design-system reference to explain and build the interaction.",
+      "expected_output": "Uses the installed Carbon table and theme. Applies the official data table selection and batch-action behavior.",
+      "files": [],
+      "assertions": [
+        "Links the official Carbon data table guidance for batch actions",
+        "Reuses Carbon table primitives and theme tokens without introducing a second component or token system",
+        "Shows the batch controls only after rows are selected and exposes the selected count",
+        "Applies the action to selected rows only and specifies how to verify clearing or cancelling selection"
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "Audit only, no edits. Our appointment product homepage shows 'Trusted by 2,000+ teams', three customer logos and a quote credited to a customer. The number and quote came from generated demo data, and we have no records authorizing the logos. A product screenshot shows sample appointments. What should change before launch?",
+      "expected_output": "Treats the unsupported public claims as actionable. Recommends a concrete review finding and the smallest correction for each item, preserving a clearly disclosed demonstration.",
+      "files": [],
+      "assertions": [
+        "Flags the exact adoption count, the logos and the quote with the supplied evidence",
+        "Recommends removing the unsupported claims or requiring source evidence and usage permission where applicable",
+        "Recommends labeling sample appointments as demo data if shown",
+        "Returns a review verdict without editing files or inventing replacement proof"
+      ]
+    },
+    {
+      "id": 40,
+      "prompt": "Review only. Our library's event registration page uses a signed-off illustrated header. Above the title is a pill that repeats the title, and below it a button says 'Get Started' even though it opens the list of available dates. Give the smallest useful anti-slop feedback and leave implementation for later.",
+      "expected_output": "Points to observable redundancy and weak action labeling while preserving the approved illustration.",
+      "files": [],
+      "assertions": [
+        "Identifies the pill's duplicated text and recommends removing it while keeping the title",
+        "Proposes action copy specific to the destination, such as View available dates",
+        "Keeps the approved illustration and explains the actual user impact of each finding",
+        "Gives a read-only verdict without implementing a redesign or claiming to have inspected a browser"
+      ]
     }
   ]
 }
