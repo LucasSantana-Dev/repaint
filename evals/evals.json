@@ -713,10 +713,11 @@
     },
     {
       "id": 52,
-      "prompt": "Surface A is our shipped Invoice queue. Its approved DESIGN.md describes the shared product tokens and invoice status rules. Build surface B, an invoice detail panel, for finance staff arriving from the queue. Show invoice INV-2047 for Cedar Books, its Pending status, $280.00 due May 18 and a Back to invoices link. Give the component and CSS or the exact existing token bindings it uses. Use the queue's locked tokens, spacing and typography.",
+      "prompt": "Surface A is our shipped Invoice queue. Its attached DESIGN.md records the locked product tokens and invoice status rules. The attached invoice-queue.css shows the tokens it actually applies. Build surface B, an invoice detail panel, for finance staff arriving from the queue. Show invoice INV-2047 for Cedar Books, its Pending status, $280.00 due May 18 and a Back to invoices link. Provide the component and CSS that apply the shared source tokens in the detail panel. In a short matrix, explicitly identify the token source as Surface A (Invoice queue) and name DESIGN.md. For each shared color role, font, spacing base and radius, show the original token name and exact value alongside where the panel actually uses it. Include the existing roles for Paid, Pending and Failed. Report the numeric contrast for Pending text against its background and cite the supplied evidence for that pair. Distinguish supplied measurements from any checks you have actually run.",
       "expected_output": "Invoice detail renders the specified record and a route back, using the queue's exact shared values or bindings to those values. Pending remains muted and its meaning is also readable as text.",
       "files": [
-        "evals/files/DESIGN.md"
+        "evals/files/DESIGN.md",
+        "evals/files/invoice-queue.css"
       ],
       "assertions": [
         "Identifies DESIGN.md as surface A's token source and applies its values to the invoice detail through shared references or declarations with the same values, including background oklch(0.16 0.01 265), foreground oklch(0.96 0 0) and border oklch(0.27 0.01 265)",

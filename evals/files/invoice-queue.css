@@ -1,0 +1,50 @@
+/* Surface A (Invoice queue). Shared invoice tokens from DESIGN.md. */
+:root {
+  --invoice-bg: oklch(0.16 0.01 265);
+  --invoice-fg: oklch(0.96 0 0);
+  --invoice-muted: oklch(0.62 0.01 265);
+  --invoice-border: oklch(0.27 0.01 265);
+  --invoice-accent: oklch(0.70 0.15 145);
+  --invoice-danger: oklch(0.58 0.20 25);
+  --invoice-space: 4px;
+  --invoice-radius: 6px;
+  --invoice-font: Geist, system-ui, sans-serif;
+  --invoice-font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+.invoice-queue {
+  padding: calc(4 * var(--invoice-space));
+  border: 1px solid var(--invoice-border);
+  border-radius: var(--invoice-radius);
+  background-color: var(--invoice-bg);
+  color: var(--invoice-fg);
+  font-family: var(--invoice-font);
+}
+
+.invoice-queue .invoice-id,
+.invoice-queue .invoice-amount {
+  font-family: var(--invoice-font-mono);
+}
+
+.invoice-queue .invoice-status {
+  padding: var(--invoice-space) calc(2 * var(--invoice-space));
+  border-radius: var(--invoice-radius);
+}
+
+.invoice-queue .invoice-status[data-status="paid"] {
+  color: var(--invoice-accent);
+}
+
+.invoice-queue .invoice-status[data-status="pending"] {
+  /*
+   * The status has a transparent background over --invoice-bg.
+   * WCAG relative luminance from the opaque OKLCH pair converted to
+   * linear sRGB: --invoice-muted = 0.2382870626, --invoice-bg = 0.0040889701.
+   * (0.2382870626 + 0.05) / (0.0040889701 + 0.05) = 5.33:1.
+   */
+  color: var(--invoice-muted);
+}
+
+.invoice-queue .invoice-status[data-status="failed"] {
+  color: var(--invoice-danger);
+}
