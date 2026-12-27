@@ -119,21 +119,18 @@ Fold three distilled builder-tool mechanisms (design-spec lock + variants, regis
 | `8307cb3`, initial candidate | 214, 221, 205 | 74.07% | 3/4 | 3/3 |
 | `714d374`, revised token handoff | 216, 217, 214 | 74.88% | 2/4 | 3/3 |
 
-The revised candidate cleared the shared-suite floor at +0.12 percentage points versus baseline. Median scores declined in cases 0, 9, 17, 25, 29, 40 and 50. New case 52 passed 2, 3 and 2 of 4 assertions, remaining below the requirement. The failures concerned declaring the token source and providing contrast evidence. The judge receives the response and assertions and has no access to the case fixture. Case 53 passed 3, 2 and 3 of 3 assertions, with a passing median.
+The revised candidate cleared the shared-suite floor at +0.12 percentage points versus baseline. Among the 52 shared cases, 10 median scores improved, 35 tied and 7 declined. The declines were in cases 0, 9, 17, 25, 29, 40 and 50. [Per-case results](../../evals/phase-6-results.csv)
 
-These scores record the original version of case 52. Any later change to its prompt, fixture or assertions requires a separate run and result record.
+In the revised candidate's full runs, case 52 passed 2, 3 and 2 of 4 assertions, below the requirement. The failures concerned declaring the token source and providing contrast evidence. The judge receives the response and assertions and has no access to the case fixture. Case 53 passed 3, 2 and 3 of 3 assertions, with a passing median.
+
+**Isolated case 52 retest at `0580a88`.** The updated case attaches the invoice queue's CSS with contrast evidence and asks for an explicit token trace. The four assertions are identical. Three runs passed 4/4, 4/4 and 3/4, for a median of 4/4. On the third run, the judge deducted a point because the response cited `DESIGN.md` for the rules and `invoice-queue.css` for the token values. The table retains the original full-suite measurements. The updated case ran in isolation.
 
 ## Dependencies & Assumptions
 - Phases are ordered by leverage but each is independently shippable; Phase 0 must precede all (provides the gate).
-- Eval runs require a live OpenRouter key (`~/.repaint-openrouter.key`) — assumed present; a bad key fails auth for free.
+- See the [evaluation guide](../../evals/README.md) for the benchmark command, credential handling and comparison method.
 - Editing `~/.claude/agents/repaint-builder.md` is a *global* change → `/docs-sync` after each phase that touches it.
 - `main` has the signed-commits ruleset; work on a branch, commits auto-sign.
 
-## Current State (if partial)
-- **Phase 0 data is already computed** — baseline numbers + per-eval medians live in the design doc §6 and scratchpad `baseline_draft.json`; Phase 0 is just writing the two files.
-- Design approved (scope C). No code changes landed yet.
-
 ## Notes
-- Validation command (per memory `repaint-eval-running`): `OPENROUTER_API_KEY="$(cat ~/.repaint-openrouter.key)" npx agent-skills-eval@0.1.1 . --target z-ai/glm-4.6 --judge openai/gpt-4.1-mini --base-url https://openrouter.ai/api/v1 --api-key-env OPENROUTER_API_KEY --concurrency 4 --workspace <dir>` (drop `--baseline` for with-skill-only).
 - Plateau caution (memory): past ~91%, *adding rules hurts generalization*; the lever is **prominence** (surface buried guidance into gates), not new rules — applies to every SKILL.md edit here.
 - Skip the run/self-correct rebuild; the new lint feeds the existing browser-verify loop.
