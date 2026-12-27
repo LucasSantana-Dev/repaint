@@ -3,7 +3,7 @@
 Backs Gate 1, the identity rows of the slop audit, and the identity checks in Browser
 verification. Gate 1 reads §1-§2; §3-§5 only when the medium has its own grammar; §7 at Browser verification.
 
-Origin: the "System dos INS" design canvas (2026-10-07), a volunteer community inside a
+Origin: the <project-a> design canvas (2026-10-07), a volunteer community inside a
 pixel-art game. The owner judged it the best frontend the project had shipped: every page "screams
 identity" and nothing reads as AI output. Copy the method and the rules, never the look
 (a Soviet space-race poster language only fits that client).
@@ -36,7 +36,7 @@ the medium, and color exceptions that carry meaning. Record all three in `DESIGN
 
 ## 2. Color: narrow palette, scarce exceptions with meaning
 
-- The official palette, in shades. When the brand has one color (the INS case: "only the logo
+- The official palette, in shades. When the brand has one color (the <project-a> case: "only the logo
   and the blue"), shades of that one hue for everything. Exceptions only where they mean
   something: gold only for honors and 1st place, each sub-group's color only on its own card.
   Scarcity is what makes gold read as honor.
@@ -44,10 +44,10 @@ the medium, and color exceptions that carry meaning. Record all three in `DESIGN
 
 ## 3. Craft in the medium (pixel art example)
 
-- One grid at the platform's native sprite scale (Habbo: 1 art pixel = 2 screen px).
+- One grid at the platform's native sprite scale (e.g. a pixel-art world: 1 art pixel = 2 screen px).
   Smaller means redrawn with fewer pixels, never resized.
 - Never scale a platform sprite; crop without scaling (`object-fit:none`).
-- Regrade generated art to the official assets' measured palette and outline (Habbo badges:
+- Regrade generated art to the official assets' measured palette and outline (platform badges:
   14-26 colors, binary alpha, 1 px outline; generated pieces had 8k-32k colors and fake grids).
 - No blur or radial glow on pixel pieces. Smoke became pixel clouds, fire a 3-frame pixel
   flame, stars square pixels with a few twinkling crosses ("they look more like snowflakes"
@@ -93,7 +93,7 @@ the medium, and color exceptions that carry meaning. Record all three in `DESIGN
 
 | Check | Defect it caught | How |
 |---|---|---|
-| Logo-swap test | (the core identity test) | Swap the logo for a competitor's. If nothing else on the page breaks, the identity is borrowed: back to Gate 1 |
+| Logo-swap test | (the core identity test) | Swap the logo for a competitor's. If no color, type, copy or image clashes, the identity is borrowed: back to Gate 1 |
 | Webfonts loaded in previews | A local preview without the font `<link>` measured system fonts, narrower; a name "fit" locally and overflowed live | Copy every `<link>` from the page head into any preview |
 | No horizontal scroll with a classic scrollbar | Roots with fixed `width:1440px` scrolled 15 px once a vertical scrollbar appeared | Render inside an iframe of `width - 15` px; fail if `scrollWidth > clientWidth`. Root is `width:100%` + `overflow-x:clip` |
 | Static state | Pages that only made sense in motion | Swap `(prefers-reduced-motion:no-preference)` for `not all` in the preview CSS, screenshot |
