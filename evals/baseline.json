@@ -1,59 +1,65 @@
 {
-  "_doc": "Regression baseline for the repaint evals. Gate on the DELTA vs this, not the absolute. See evals/README.md for the six gate rules. Sibling to evals.json \u2014 never merge in.",
   "harness": "agent-skills-eval@0.1.1",
-  "target_model": "z-ai/glm-4.6",
-  "judge_model": "openai/gpt-4.1-mini",
-  "base_url": "https://openrouter.ai/api/v1",
-  "date": "2026-06-23",
-  "runs": 3,
+  "provider": "claude-max-cli",
   "mode": "with_skill",
-  "eval_count": 25,
-  "validates_commit": "5e82a0c (distillation + absorb \u00a7B/\u00a7L + regression fixes)",
-  "aggregate_pass_rate_mean": 0.8868,
-  "per_run_pass_rate": [
-    0.9136,
-    0.9198,
-    0.8272
+  "concurrency": 4,
+  "runs": 3,
+  "target_model": "claude-sonnet-5-6",
+  "judge_model": "claude-haiku-5-5",
+  "date": "2026-12-27",
+  "run_started_at": [
+    "2026-12-27T15:07:35.562000+00:00",
+    "2026-12-27T15:15:11.102000+00:00",
+    "2026-12-27T15:22:41.393000+00:00"
   ],
-  "noise_band_pp": 6.0,
-  "noise_band_note": "Working gate ~6pp. Observed per-cycle spread: runs4-6=3.7pp, runs7-9=6.2pp, runs10-12=9.3pp (last inflated by one low-outlier run at 82.7pct \u2014 judge variance). Treat a lone low run as noise; gate on the 3-run mean.",
-  "method": "Assertion-level pass-rate per run, averaged over 3 runs. Per-eval = median passed across the 3 runs.",
-  "history": "23-eval baseline (runs1-3)=88.4pct. Distillation (runs4-6) overlap rose to 91.5pct (+3.1pp). Absorb B/L (runs7-9)=88.3pct with eval-6/eval-12 regressions. Scope-guard fixes (runs10-12, THIS)=88.7pct: eval-6 recovered, eval-12 substantially recovered (1 to 3), eval-24 fixed (3 to 6).",
-  "tool_stall_note": "A lone 0/N on an inspect/fixture eval is a single-shot/tool-less harness artifact. Judge per-eval by majority across runs.",
-  "known_weak": {
-    "12": "Register-disambiguation: model now PASSES the 3 substantive assertions (surfaces ambiguity, names both interpretations, does NOT build a full page) \u2014 dangerous behavior fixed. Residual: the conditional 'asks exactly ONE focused question' trails (consistent 3/4). Accepted \u2014 core behavior restored; chasing the last assertion risks plateau collateral."
-  },
+  "validates_commit": "263ffd395bb74fac64c527776e890546fb716b6e",
+  "snapshot_sha256": "124aac4dfe5f14823b6dc58137694b43b8678668a228edc77e1a1adf39eac5ce",
+  "method": "Assertion-weighted rate per run, averaged across three runs. Noise band is the observed max-minus-min in percentage points. Per-eval scores are medians of passed assertions.",
+  "eval_count": 52,
+  "assertion_count": 288,
+  "aggregate_pass_rate_mean": 0.7476851851851852,
+  "per_run_pass_rate": [
+    0.7430555555555556,
+    0.7569444444444444,
+    0.7430555555555556
+  ],
+  "per_run_passed": [
+    214,
+    218,
+    214
+  ],
+  "noise_band_pp": 1.3888888888888888,
   "per_eval_median": {
     "0": {
-      "passed": 7,
+      "passed": 5,
       "total": 8
     },
     "1": {
-      "passed": 5,
+      "passed": 4,
       "total": 6
     },
     "2": {
-      "passed": 6,
+      "passed": 4,
       "total": 6
     },
     "3": {
-      "passed": 6,
+      "passed": 3,
       "total": 7
     },
     "4": {
-      "passed": 6,
+      "passed": 5,
       "total": 6
     },
     "5": {
-      "passed": 6,
+      "passed": 5,
       "total": 6
     },
     "6": {
-      "passed": 6,
+      "passed": 1,
       "total": 6
     },
     "7": {
-      "passed": 7,
+      "passed": 5,
       "total": 7
     },
     "8": {
@@ -65,27 +71,27 @@
       "total": 7
     },
     "10": {
-      "passed": 7,
+      "passed": 5,
       "total": 7
     },
     "11": {
-      "passed": 6,
-      "total": 6
-    },
-    "12": {
-      "passed": 3,
-      "total": 4
-    },
-    "13": {
-      "passed": 8,
-      "total": 8
-    },
-    "14": {
       "passed": 5,
       "total": 6
     },
+    "12": {
+      "passed": 2,
+      "total": 4
+    },
+    "13": {
+      "passed": 7,
+      "total": 8
+    },
+    "14": {
+      "passed": 4,
+      "total": 6
+    },
     "15": {
-      "passed": 6,
+      "passed": 5,
       "total": 6
     },
     "16": {
@@ -93,27 +99,27 @@
       "total": 6
     },
     "17": {
-      "passed": 6,
+      "passed": 5,
       "total": 6
     },
     "18": {
-      "passed": 6,
+      "passed": 5,
       "total": 6
     },
     "19": {
-      "passed": 8,
+      "passed": 7,
       "total": 8
     },
     "20": {
-      "passed": 5,
+      "passed": 7,
       "total": 8
     },
     "21": {
-      "passed": 6,
+      "passed": 5,
       "total": 6
     },
     "22": {
-      "passed": 5,
+      "passed": 6,
       "total": 7
     },
     "23": {
@@ -121,8 +127,170 @@
       "total": 7
     },
     "24": {
-      "passed": 6,
+      "passed": 5,
       "total": 6
+    },
+    "25": {
+      "passed": 4,
+      "total": 6
+    },
+    "26": {
+      "passed": 4,
+      "total": 6
+    },
+    "27": {
+      "passed": 4,
+      "total": 6
+    },
+    "28": {
+      "passed": 6,
+      "total": 7
+    },
+    "29": {
+      "passed": 5,
+      "total": 8
+    },
+    "30": {
+      "passed": 4,
+      "total": 6
+    },
+    "31": {
+      "passed": 1,
+      "total": 5
+    },
+    "32": {
+      "passed": 0,
+      "total": 5
+    },
+    "33": {
+      "passed": 1,
+      "total": 4
+    },
+    "34": {
+      "passed": 1,
+      "total": 7
+    },
+    "35": {
+      "passed": 2,
+      "total": 3
+    },
+    "36": {
+      "passed": 2,
+      "total": 3
+    },
+    "37": {
+      "passed": 3,
+      "total": 4
+    },
+    "38": {
+      "passed": 3,
+      "total": 4
+    },
+    "39": {
+      "passed": 4,
+      "total": 4
+    },
+    "40": {
+      "passed": 4,
+      "total": 4
+    },
+    "41": {
+      "passed": 4,
+      "total": 4
+    },
+    "42": {
+      "passed": 4,
+      "total": 4
+    },
+    "43": {
+      "passed": 3,
+      "total": 4
+    },
+    "44": {
+      "passed": 3,
+      "total": 4
+    },
+    "45": {
+      "passed": 4,
+      "total": 4
+    },
+    "46": {
+      "passed": 4,
+      "total": 4
+    },
+    "47": {
+      "passed": 3,
+      "total": 4
+    },
+    "48": {
+      "passed": 3,
+      "total": 4
+    },
+    "49": {
+      "passed": 3,
+      "total": 4
+    },
+    "50": {
+      "passed": 4,
+      "total": 4
+    },
+    "51": {
+      "passed": 4,
+      "total": 4
     }
+  },
+  "case_sha256": {
+    "0": "9403a6dc80a0e0c1a2180a85d79d16e98ece3c347af3c9b7dbf82950ccf35dec",
+    "1": "742167f135b24d231e84d52127a262b845f0aa57cee2b995a45302bbd9d750f6",
+    "2": "dfe1915cd8dadf528852cd88be365fd770467a5b9b02ab37057a6179f2748a96",
+    "3": "bed532f06b0970fce8a2aad9719ea75355a32368474b6738c07a0b9e1aae0c6a",
+    "4": "f81cb13fee5e248a4277d6e5f24518dc214df18fac6151a838a9d6fccdb0046e",
+    "5": "f2188b7c383ce969274dce762bdaf661f632c6dbbb051be05b6cdf4035c5b823",
+    "6": "49f17955691059d80be50675952867c4b5ac77129c0f605d5fcb209bc070cbcb",
+    "7": "4270b6e8ae6d428c109c1a6e71f80f6590a7cff98ea2f417634dd37796751ea1",
+    "8": "c2d266c7e2d4f9859ca3d5f12ca79d57c03b26250bf65b712538a89adceb43bf",
+    "9": "635fa9181157bca9c99327ba108f48a09e44d6531adb6fe1e78303ddbb787a7f",
+    "10": "28c2a603fd125b77f256a4e542a29f2fa079183a0cec007bb667959f59128582",
+    "11": "ca852580d29e066e44532de824ba1629c57bf474e625792bc9cf4dc92f56e1f2",
+    "12": "146de3165076df7abd9101f3193ea87475422eb5d242e4174e96c4403aeaf1c1",
+    "13": "34278389e1ef0dcd39eb9de6418c0de14b851f09bc90d0f83d752291a33f370d",
+    "14": "b852b56e9c9576435f25e19a4e986b66ec1d4c7b90bbeb81976f37cc0cb5c874",
+    "15": "1d554e7c1b9e377f851ba6345b1f51286923814c16784d316259e55c44b6b005",
+    "16": "79232cb4f1dcf03960fc8c8242f736b5f67390260ec6b6e160f1edd8e49bf235",
+    "17": "437970fb9096510f3bd8c5a2785c39fa07dd6add6a7ada918a679e162b05b981",
+    "18": "73e0d65cde4f4210536171115a9e7baeb92e8ac22bfb7223f9dcf16df9a63cdf",
+    "19": "710b5c0274620dba62c923dd7775a427a8451c0c5bd1af067f2835ccc8dc2460",
+    "20": "0bc3e793108b245d366ce43156af3342e8002d313a68467f26e3e0d65eb0fae9",
+    "21": "5ca7f243ad43e6cd98afbeb87d7206d7c800c12b52e0b34823f8197357d13587",
+    "22": "d41992eda098f7a98f9115a974158b2a8d3b523e1acfb3bee7f5d94a23634abb",
+    "23": "cac728284dafe95c288e656eb24940924ce44159952cd23bd93189f7c6eca1b6",
+    "24": "e9efd2235d842c42b2b9e5606ef3e3a3d32840ee2d67cf512d61988298d794f3",
+    "25": "a551c72d3fb53665b5d503357dc5e7c8cc9143ba9c9a1abf0e70ac0fcd90105c",
+    "26": "35d7fe4c2ba33e7e06333a379e1c1852f2219e396a1efac91692e6553af5f56c",
+    "27": "3c4549eb80a6e8d65d19230a14cdbd44ab6764dabd0086632ee8ce011e4d230d",
+    "28": "bbd694d0e5f5c91a46d84259448d15add0e2aa7b960f164cfa391dd99d171ecb",
+    "29": "04a4b3df3a8f3c18eb8330ba7184d072bc4c7adacb6d27212895b9f6a4bebcb1",
+    "30": "344552dd91b0ea3c2f90a3b92ad43280e9d33d7e9927ed42041513d4ee95abd9",
+    "31": "b49813f1fd0123809b4e41a8ee9731281f33d0d80f1443d9cc1052e8958419c5",
+    "32": "90306cb3cd0b51ba2691af3549ce9c38b907703f04429d7a69ad59420a75f3c3",
+    "33": "4ba51efaace56b34a6fd28e6734ee00024eebbef43638eae2811eefcc43b443b",
+    "34": "9dd6941a9ef52b0dbeb483cbc0eaa6199fa1f726aceb7c0bac2808623b48cb52",
+    "35": "22ff48f406df224feb2973be7189d9b340d38f096720b50bcd7e9562aca0b6d1",
+    "36": "7e1a68350aca7fc96152d98ec68699f07799963e13bc5d4f3b747e6e3d7c7b1a",
+    "37": "ec500edeef476f8350bf498a381c25e9d1acef1bb6682053f52bd2f060aac7b8",
+    "38": "6972fa1d9e089e957058d1cc8eb265456075c65b6e312fb43537b2464a323282",
+    "39": "dba3dad955a6a6b92d0ca51228400407bd2b48d32dde444ac871073f8743dec0",
+    "40": "7dd62fcef8f4832a6ef6b9729fed4790aa704278a7ade7ac7fcebb8d66e2ce49",
+    "41": "6f701ddf56c3d13f3316c6d7f9ea48566b9261d5e882ce8330f98dc8301fcf84",
+    "42": "0974bff91a17a24f7fb285706488e738c193ca751dc11631a5ed6005c2ba0500",
+    "43": "5e573b4c944c8ca17453399c7bc51ba094553c796cddbcfe2300a1504b6f1680",
+    "44": "5544782dc76ecf74679ead26f7c47d0c7ad3578f66a92ece1dcecde5b6543378",
+    "45": "f679f5ffed2e6c569bc928e14398a66fa1e3d1e2c9d952eb06e0dec73ae2e1d5",
+    "46": "8861e9eb53356c736608f73fc572fe5b53e09be941b910f7dfaccb119259ba2a",
+    "47": "86cad9674d27fa0a0f07ef4ec7f56a23160274817693b9768a49f5468266690e",
+    "48": "65a8615070d7615605225e99a8b1dd3210cffd90604a2e2e39d6b43f522e3ae1",
+    "49": "30f96b481973c2d7f1b3599cc02762454948617b7df3cbd75f080dfcc7ff7cca",
+    "50": "940f291185442edfccfce040ab96a9c76bface8c2ba07482697b2f4472dc7d5f",
+    "51": "b3190109b7d1b71ed724b9bf35e3cb042d632938077bedb3bb16b72e0dcff6f2"
   }
 }
