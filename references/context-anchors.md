@@ -128,9 +128,18 @@ Each direction below ships **execution specs**, not just a name, type scale, tra
    - *Signature:* pinned-specimen layout, numbered annotations, hairline crop marks, asymmetric negative space.
    - *Use:* gallery, academic, catalogues.
 
-Two more named directions (from premium-frontend references), use the same spec discipline:
-- **Cyber / technical**, dark substrate + neon accents + monospace; staggered terminal-style reveals. bg `#080A0F` / fg `#D6E1E8` / accent `#39FF88` or `#00E0FF`; mono display, `[STATUS]` framing, grid telemetry. Use: dev-tools with attitude, security, web3.
-- **Cinematic pacing**, full-viewport imagery, slow cross-fades, scroll-as-narrative, heavy negative space. Restrained palette, one or two huge type moments. Motion is the medium, pair with §L. Use: product films, premium launches, brand stories.
+9. **Cyber / technical**, console-inspired typography and operational clarity.
+   - *Type* JetBrains Mono for display and telemetry, IBM Plex Sans for body. Use installed faces or system monospace and sans-serif fallbacks.
+   - *Scale* Display `clamp(2rem, 5vw, 4rem)`, tracking `-0.03em`, leading `1.05`. Body `1rem`, tracking `0`, leading `1.5`. Telemetry `0.8125rem`, tracking `0.06em`, leading `1.4`.
+   - *Color* Background `#080A0F`, foreground `#D6E1E8`, accent `#39FF88` for the primary action or an actionable signal. Use background ink on a filled accent control.
+   - *Signature* Use one console strip with a bracketed status label and aligned real values pulled from the task. Keep the status legible in text.
+   - *Use* Open briefs for developer tools, operational monitoring and technical explainers.
+10. **Cinematic pacing**, full-bleed imagery and chapter-based reading.
+    - *Type* Instrument Serif for display, Inter for body. Use installed faces or Georgia and system sans-serif fallbacks.
+    - *Scale* Display `clamp(2.75rem, 7vw, 7rem)`, tracking `-0.025em`, leading `0.98`. Body `clamp(1rem, 1.3vw, 1.125rem)`, tracking `0`, leading `1.55`. Chapter labels `0.75rem`, tracking `0.12em`, leading `1.4`.
+    - *Color* Background `#111013`, foreground `#F5EFE4`, accent `#DEAB75` for chapter markers or the primary action. Put copy on an opaque background wherever the shot cannot support the required contrast.
+    - *Signature* Introduce each chapter with one edge-to-edge shot followed by a short caption. If motion is used, cross-fade the images over `480ms` and use an instant cut with reduced motion. Keep reading and scrolling under user control (see §L).
+    - *Use* Product films, exhibition narratives and brand launches.
 
 Foundries to draw from (named, current): **Pangram Pangram, Grilli Type, Klim, Commercial Type, ABC Dinamo.** Free routes: Bricolage Grotesque, Spectral, Cormorant, IBM Plex, JetBrains Mono.
 
@@ -319,10 +328,85 @@ Gate 2 draws on familiar product patterns. This section maps established systems
 - **4 / 8px grid** + a 4px sub-grid for internal spacing (no stray 2/6px offsets).
 - **Command palette**, `Cmd+K`, fuzzy, context-aware (see §A command-palette row).
 - **Density modes**, compact (data, mouse) · normal · cozy (touch, 48px targets); responsive.
-- **Dark mode first-class**, its own elevation (surfaces +5-8% luminance) and semantic overrides, not a `dark:` afterthought.
+- **Dark mode first-class**, semantic overrides and an elevation scale verified against the dark substrate.
 - **Motion tokens**, duration (120/200/320ms) + named easing; prevents animation overload.
-- **Two-part elevation**, sharp key shadow + soft ambient. Use visual depth where it clarifies layer order.
+- **Two-part elevation**, combine surface tone and shadow where both help distinguish layers. See the recipes below.
 - **`:focus-visible`** baseline (Gate 3 numbers) · **container queries**, components respond to their container, not just the viewport (baseline 2026).
+
+### Material 3 seed color and semantic roles
+
+Use the existing Material theme if its role values are already locked. For a new theme or an authorized seed change, convert the approved sRGB seed to HCT and generate both schemes from that seed. Material Color Utilities derives low-chroma neutral palettes for surfaces and a primary palette for actions. HCT tone ranges from 0 (black) to 100 (white). Record the seed, generator version, scheme variant and contrast level so the same role values can serve every surface. [Material Color Utilities scheme guide](https://github.com/material-foundation/material-color-utilities/blob/main/dev_guide/creating_color_scheme.md)
+
+| Semantic role | Tonal Spot 2021 palette | Light tone | Dark tone | Use |
+|---|---|---:|---:|---|
+| `surface` | Neutral | 98 | 6 | Canvas |
+| `on-surface` | Neutral | 10 | 90 | Text and icons on surfaces |
+| `surface-container-low` | Neutral | 96 | 10 | Subtle layer, such as a raised card |
+| `surface-container` | Neutral | 94 | 12 | Standard container |
+| `surface-container-high` | Neutral | 92 | 17 | Higher layer, such as an open menu |
+| `primary` | Primary | 40 | 80 | Primary action fill |
+| `on-primary` | Primary | 100 | 20 | Text and icons on the action fill |
+
+These are nominal tones at standard contrast. Resolve the roles from the project's scheme because contrast settings, variants and spec versions may change them. This build-time example uses the JavaScript API tested with `@material/material-color-utilities` 0.3.0. Call it with `false` for light and `true` for dark. [Material Color Utilities 2021 role definitions](https://github.com/material-foundation/material-color-utilities/blob/main/typescript/dynamiccolor/color_spec_2021.ts)
+
+```js
+import { Hct, SchemeTonalSpot, argbFromHex, hexFromArgb } from "@material/material-color-utilities";
+
+function resolveRoles(seedHex, isDark) {
+  const scheme = new SchemeTonalSpot(Hct.fromInt(argbFromHex(seedHex)), isDark, 0);
+  return {
+    "surface": hexFromArgb(scheme.surface),
+    "on-surface": hexFromArgb(scheme.onSurface),
+    "surface-container-low": hexFromArgb(scheme.surfaceContainerLow),
+    "surface-container": hexFromArgb(scheme.surfaceContainer),
+    "surface-container-high": hexFromArgb(scheme.surfaceContainerHigh),
+    "primary": hexFromArgb(scheme.primary),
+    "on-primary": hexFromArgb(scheme.onPrimary),
+  };
+}
+```
+
+An exported light and dark token map from Material Theme Builder also works with plain CSS. Import the generated values once into existing shared role bindings such as `--md-sys-color-surface`, `--md-sys-color-on-surface` and `--md-sys-color-primary`. Check rendered foreground/background pairs in both themes, including interactive states. [Material Theme Builder](https://material-foundation.github.io/material-theme-builder/)
+
+### Two-part elevation
+
+Reuse the project's elevation roles first. For a Material component with a tonal container role, pair that role with the corresponding platform shadow. For a custom layer on the flat surface role, use the following starting values for shadow and tint. Use the theme's shadow and tint colors. [Material Web elevation](https://github.com/material-components/material-web/blob/main/docs/components/elevation.md) · [Material Android surface roles and overlay migration](https://github.com/material-components/material-components-android/blob/master/docs/theming/Color.md#using-surface-colors)
+
+| Layer | Light CSS shadow and opacity | Light tint | Dark CSS shadow and opacity | Dark tint |
+|---|---|---:|---|---:|
+| Canvas | `none` | 0% | `none` | 0% |
+| Raised card | `0 1px 3px` at 14% | 5% | `0 2px 6px` at 26% | 8% |
+| Floating menu | `0 4px 12px` at 20% | 8% | `0 6px 18px` at 32% | 12% |
+
+For a light raised card, use `box-shadow: 0 1px 3px color-mix(in srgb, var(--md-sys-color-shadow) 14%, transparent)` and `background-color: color-mix(in srgb, var(--md-sys-color-surface) 95%, var(--md-sys-color-surface-tint, var(--md-sys-color-primary)))`. Apply the dark row in dark mode, with 92% surface and 8% tint. Set the overlay to 0% when using a resolved `surface-container-*` role. Use an existing outline role if an important boundary needs more separation, and check text contrast against the resulting background.
+
+### shadcn dark-mode variable override
+
+When `components.json` exists, inspect `tailwind.css`, `tailwind.cssVariables` and the current theme selector. With CSS variables enabled, merge the relevant declarations into the existing `.dark` block in the configured stylesheet. The `--ds-*` aliases below represent existing locked dark roles. Match them to the actual theme source before pasting. When `DESIGN.md` supplies a value, place that value in the shared role once. If the stylesheet already defines the corresponding shadcn variables, use those bindings in the new surface. [shadcn components.json](https://ui.shadcn.com/docs/components-json) · [shadcn theming](https://ui.shadcn.com/docs/theming)
+
+```css
+.dark {
+  --background: var(--ds-surface);
+  --foreground: var(--ds-on-surface);
+  --card: var(--ds-surface-raised);
+  --card-foreground: var(--ds-on-surface-raised, var(--ds-on-surface));
+  --popover: var(--ds-surface-floating, var(--ds-surface-raised));
+  --popover-foreground: var(--ds-on-surface-floating, var(--card-foreground));
+  --primary: var(--ds-action);
+  --primary-foreground: var(--ds-on-action);
+  --border: var(--ds-border);
+  --input: var(--ds-input-border, var(--ds-border));
+  --ring: var(--ds-focus-ring);
+}
+```
+
+Keep the remaining theme bindings, including `--muted`, `--accent` and `--destructive`. With Tailwind v4 `@theme inline` and `var(--background)` consumption, supply full CSS colors such as the project's `oklch(...)` values. With `hsl(var(--background))` consumption, keep the token values as HSL channels. If CSS variables are disabled, reuse the configured dark utilities. Verify `bg-background text-foreground`, `bg-card text-card-foreground` and `bg-primary text-primary-foreground` in both themes.
+
+### Transfer tokens between surfaces
+
+In the handoff, name surface A, the source file and token names, and the consumers on surface B. Reuse A's bindings. If `DESIGN.md` gives values without CSS names, declare those exact values in one shared token file and show the declarations A and B consume. Map them to existing names where available. Resolve each `var()` from the stylesheet loaded by B and confirm its computed value in both themes. Apply the same check to spacing, radius and type.
+
+A's `app/globals.css` might define `--ds-surface-raised` as a full CSS color for each theme. On B, `bg-card` resolves to `--card` and then to `--ds-surface-raised` in dark mode. In light mode, it resolves to the existing `:root` binding. Confirm both computed backgrounds match A.
 
 ---
 
