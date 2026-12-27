@@ -112,7 +112,16 @@ Fold three distilled builder-tool mechanisms (design-spec lock + variants, regis
 
 **Implementation complete.** [§B](../../references/context-anchors.md#b-aesthetic-directions-for-art-direction-mode) specifies typography, tracking, leading, a color triplet and a signature move for Cyber / Technical and Cinematic Pacing. [§I](../../references/context-anchors.md#i-design-systems--the-patterns-big-companies-define) covers seed-based Material 3 roles, two-part elevation and the shadcn theme override.
 
-**Evaluation pending.** Compare the existing 52 cases with their fresh three-run baseline and report the new token reuse cases separately. See the [evaluation guide](../../evals/README.md) for the regression criteria.
+**Evaluation on 2026-12-27.** The baseline at `263ffd3` averaged 74.77% across three runs. The runs passed 214, 218 and 214 of 288 assertions. The observed spread was 1.39 percentage points, giving a floor of 73.38% for the 52 shared cases. See the [evaluation guide](../../evals/README.md) for the regression criteria.
+
+| Revision | Shared assertions passed (288 per run) | Mean | Case 52 median | Case 53 median |
+|---|---|---:|---:|---:|
+| `8307cb3`, initial candidate | 214, 221, 205 | 74.07% | 3/4 | 3/3 |
+| `714d374`, revised token handoff | 216, 217, 214 | 74.88% | 2/4 | 3/3 |
+
+The revised candidate cleared the shared-suite floor at +0.12 percentage points versus baseline. Median scores declined in cases 0, 9, 17, 25, 29, 40 and 50. New case 52 passed 2, 3 and 2 of 4 assertions, remaining below the requirement. The failures concerned declaring the token source and providing contrast evidence. The judge receives the response and assertions and has no access to the case fixture. Case 53 passed 3, 2 and 3 of 3 assertions, with a passing median.
+
+These scores record the original version of case 52. Any later change to its prompt, fixture or assertions requires a separate run and result record.
 
 ## Dependencies & Assumptions
 - Phases are ordered by leverage but each is independently shippable; Phase 0 must precede all (provides the gate).
